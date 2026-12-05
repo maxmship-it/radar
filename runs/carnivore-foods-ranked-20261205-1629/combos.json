@@ -1,0 +1,12 @@
+[
+ {"title": "I Ranked Every Carnivore Food From Best To Worst", "thumb_words": "NEVER EAT THIS", "image_line": "Tier rows with steak and eggs at the top, a pack in the bottom row, you looking disgusted", "model_vid": "nWHQpy_dW_4"},
+ {"title": "5 Carnivore Foods To Avoid (And [number] To Eat Instead)", "thumb_words": "DEADLY MEAT?", "image_line": "Stack of real canned and processed meats with a red X over the worst one", "model_vid": "UgQJFPkPRBA"},
+ {"title": "This Meat Is Deadlier Than Seed Oils", "thumb_words": "DON'T BUY", "image_line": "Grid of real grocery packs in one category, the guilty one circled red", "model_vid": "pBfqhFdZ6zk", "depends": "needs the video to name which meat and why"},
+ {"title": "I Ranked Every Steak From Costco Best To Worst", "thumb_words": "WORTH IT?", "image_line": "You with arms crossed behind a tray of labeled Costco cuts", "model_vid": "H5TwIPs1kT8"},
+ {"title": "You Don't Need Ribeye, You Need These [number] Cheap Cuts", "thumb_words": "BUY THIS INSTEAD", "image_line": "You pointing at a raw cheap cut held up close, price tag $[number]", "model_vid": "yJR34UAHogY"},
+ {"title": "Every Protein Source Ranked By How Much Your Body Actually Uses", "thumb_words": "[number]g", "image_line": "Row of bowls, plant proteins to steak, gram labels rising left to right", "model_vid": "FDEgZzJlY7s", "depends": "needs the video to rank by absorption, not just grams"},
+ {"title": "Every Health Food Ranked For Belly Fat (Most Are Wrong)", "thumb_words": "DANGER", "image_line": "Colored tier ladder, avocado and oats low, steak on top, you face-palming", "model_vid": "9d7gINCxh6o"},
+ {"title": "I Tested Chicken From Every Big Store. Only [number] Are Worth Buying", "thumb_words": "NEVER BUY", "image_line": "One real supermarket chicken pack, close up, with a red NEVER BUY banner", "model_vid": "ox3DNkiD0_E"},
+ {"title": "Every Bacon Brand Ranked Best To Worst", "thumb_words": "ONLY ONE", "image_line": "Four real bacon packs in a 2x2 grid, one with a green check", "model_vid": "f-3GKfWhF04"},
+ {"title": "Every Fast Food Burger Ranked By How Much Real Beef Is In It", "thumb_words": "EXPOSED", "image_line": "Row of chain burgers with their logos and prices above each one", "model_vid": "p21vOnTNbQ8", "depends": "needs real meat content per chain"}
+]
