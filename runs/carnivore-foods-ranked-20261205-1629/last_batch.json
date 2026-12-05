@@ -1,0 +1,15 @@
+[
+ {
+  "tool": "mcp__Algrow__search_viral_videos",
+  "input": {
+   "content_type": "longform",
+   "min_outlier_score": 2,
+   "min_video_views": 50000,
+   "page": 6,
+   "per_page": 25,
+   "search": "foods ranked best to worst",
+   "sort_by": "similarity",
+   "uploaded_within_days": 548
+  }
+ }
+]
