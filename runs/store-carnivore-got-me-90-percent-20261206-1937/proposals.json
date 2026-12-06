@@ -1,0 +1,75 @@
+[
+ {
+  "kind": "topic_names",
+  "text": "Save the names for 'carnivore got me 90 percent': carnivore got me 90 percent",
+  "line": "carnivore got me 90 percent: carnivore got me 90 percent",
+  "n": 1
+ },
+ {
+  "kind": "watchlist",
+  "text": "Add Dr David Jockers (@DrDavidJockers) to the watch list: 3 on-topic outliers this run",
+  "handle": "@DrDavidJockers",
+  "channel_id": "UCIAZtlZSFlnBp_hAlvB6QSw",
+  "bucket": "ALL",
+  "n": 2
+ },
+ {
+  "kind": "watchlist",
+  "text": "Add Think Science (@ThinkScienceHD) to the watch list: 2 on-topic outliers this run",
+  "handle": "@ThinkScienceHD",
+  "channel_id": "UCAXvpFXwsm3CyM-fwArWItg",
+  "bucket": "ALL",
+  "n": 3
+ },
+ {
+  "kind": "watchlist",
+  "text": "Add Dr. Eric Westman - Adapt Your Life (@AdaptYourLife) to the watch list: 2 on-topic outliers this run",
+  "handle": "@AdaptYourLife",
+  "channel_id": "UCni9TCw0YPwTdu7BYF3j0Eg",
+  "bucket": "ALL",
+  "n": 4
+ },
+ {
+  "kind": "pool",
+  "text": "Add 22 channels with on-topic outliers to the Algrow 'Radar pool' folder: Dr David Jockers, MitchMinus250, Bro Pump, BUILTSIMPLE, Making Moves with Vanja , Mr.Hoodie, KODEN OBSCURE, Sierra Clark, Wranglerstar, Flourished Hope, Thomas DeLauer, BlushBerry...",
+  "channel_ids": [
+   "UCIAZtlZSFlnBp_hAlvB6QSw",
+   "UCkpO6sioxV9cj_SmELVGAyw",
+   "UCQTcmLiL5_HMUnO1GRwCdjQ",
+   "UCoVOEUSMCUVdYHHMcmH3qMA",
+   "UChmNK7YKTj2cbObO84BuVew",
+   "UCo2FfjMKmlYAM9tYsObcSnA",
+   "UCy-3MUXkovGrm4kp43V78bQ",
+   "UC0E6yBkB_YUqN4viBOKdh3Q",
+   "UCMIjEnXruVHtvgSVf6TgfUg",
+   "UCU-yiUewFYxfXeb3-o9d8jQ",
+   "UC70SrI3VkT1MXALRtf0pcHg",
+   "UCORZX5W-vg_bWZYk8WotdGw",
+   "UC2V1Rxsndtw-2X811q4w-ww",
+   "UCtJLUHPcJ82qxiORpkBA8Lw",
+   "UCxwrGyKyvjlU63Baj7UYjlA",
+   "UCkPlDdtoYv2vSFj5KOeD1Sw",
+   "UCXSU6RrQk5er2YeFCjN4OHw",
+   "UCRWyc7RYcFwoLdbKHLSQR5g",
+   "UCRvpMkBXFaWmhIWPdvsMiCw",
+   "UCMq43NX1Te_znYtVCWaMTwA",
+   "UCC0t5RvSq30NmeCVxVgMtWg",
+   "UCUsXTJcHf_K28GVxgu65XSw"
+  ],
+  "n": 5
+ },
+ {
+  "kind": "drop",
+  "text": "Drop the algrow search 'carnivore diet': 4 runs, 12 rows, nothing on-topic",
+  "tool": "algrow",
+  "query": "carnivore diet",
+  "n": 6
+ },
+ {
+  "kind": "drop",
+  "text": "Drop the tubeai search 'carnivore': 3 runs, 3 rows, nothing on-topic",
+  "tool": "tubeai",
+  "query": "carnivore",
+  "n": 7
+ }
+]

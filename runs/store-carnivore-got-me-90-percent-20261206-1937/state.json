@@ -1,0 +1,21 @@
+{
+ "run": "store-carnivore-got-me-90-percent-20261206-1937",
+ "subject": "carnivore got me 90 percent",
+ "subjects": [
+  "carnivore got me 90 percent"
+ ],
+ "spec": {
+  "names": [
+   "carnivore got me 90 percent"
+  ]
+ },
+ "started_at": 1796585845.0276115,
+ "window_days": 548,
+ "from_store": true,
+ "label_checked": true,
+ "phase": "done",
+ "tools": {},
+ "notes": [],
+ "extra_ids": [],
+ "board_pdf": "/home/user/radar/boards/Radar-carnivore-got-me-90-percent-2026-12-06-2.pdf"
+}
