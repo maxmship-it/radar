@@ -1,41 +1,67 @@
 [
  {
-  "tool": "mcp__vidIQ__vidiq_outliers",
+  "tool": "mcp__vidIQ__vidiq_get_videos_by_ids",
   "input": {
-   "keyword": "fake foods you're probably buying every week",
-   "contentType": "long",
-   "publishedWithin": "threeMonths",
-   "minViews": 50000,
-   "limit": 50,
-   "language": "en"
+   "videoIds": [
+    "0WuykkZTkX8",
+    "oiVFIRyXhIw",
+    "LXAQ_-Em89g",
+    "xIdah5kQ6mI",
+    "SfP0zW3-gmA",
+    "HMTu8Kqc-NA",
+    "FiiT4YC4dVM",
+    "gGBMcRc2eV0",
+    "GoxsLChG8cU",
+    "ZfvJjFLBNBE",
+    "hG7eIJFRZOQ",
+    "MS-zAnvQsDc",
+    "iIc-PpgqfWA",
+    "5xHy3FUL-18",
+    "qymTRPY51M0",
+    "4d0OP0KqpfU",
+    "u9qnPUG0RnI",
+    "0V8BoCBs2-8",
+    "AkEC00vHVPE",
+    "rePeAQv_jzM",
+    "z9331MGRauA",
+    "AakXQHJacOc",
+    "lOKJAyY35TM",
+    "oUb1ySSYZYg",
+    "zQGl6utGdxk",
+    "yEOVbVXdA_s",
+    "LrQdzG64yzM",
+    "iPxbNx7PnWw",
+    "tHn4AhGY_6U",
+    "gZsxXxf9GoQ",
+    "m9BluXNnTU8",
+    "a58zBnVMu9s",
+    "LU4pg7Ltsa0",
+    "1NaLMzSsY8Q",
+    "3My52vgAkmQ",
+    "b-Tw_zkev2E",
+    "gO8vv8SsQCk",
+    "z-rPNdkv-dI",
+    "p21vOnTNbQ8",
+    "kawDVEPJNeY",
+    "YpYYIstK4xc",
+    "hcH6FOCNBwE",
+    "sx3E56Kl3i8",
+    "SQxi9YS4vXI",
+    "0uSEYO-BBt0",
+    "6-DAhLVEnng",
+    "mmLeQb2jjuY",
+    "yGBCzzIfolo",
+    "vTHvbG4x46M",
+    "hvDHtB7iqIw"
+   ]
   }
  },
  {
-  "tool": "mcp__Algrow__search_viral_videos",
+  "tool": "mcp__vidIQ__vidiq_get_videos_by_ids",
   "input": {
-   "content_type": "longform",
-   "min_outlier_score": 2,
-   "min_video_views": 50000,
-   "page": 4,
-   "per_page": 25,
-   "search": "fake foods you're eating",
-   "sort_by": "similarity",
-   "uploaded_within_days": 548,
-   "user_goal": "find outlier videos"
-  }
- },
- {
-  "tool": "mcp__Algrow__search_viral_videos",
-  "input": {
-   "content_type": "longform",
-   "min_outlier_score": 2,
-   "min_video_views": 50000,
-   "page": 3,
-   "per_page": 25,
-   "search": "something is wrong with our food",
-   "sort_by": "similarity",
-   "uploaded_within_days": 548,
-   "user_goal": "find outlier videos"
+   "videoIds": [
+    "-_EAQWNDEJY"
+   ]
   }
  }
 ]
