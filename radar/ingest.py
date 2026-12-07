@@ -205,7 +205,7 @@ def classify(server, name, inp):
             return "algrow-chan", "channel", str(inp.get("channel_id"))
         return "algrow-other", name, json.dumps(inp, sort_keys=True)[:200]
     if server == "TubeAI":
-        if name == "explore_videos":
+        if name == "db_search_videos":
             if inp.get("search"):
                 return "tubeai", "keyword", str(inp["search"])
             if inp.get("similarToHandle"):
@@ -214,7 +214,7 @@ def classify(server, name, inp):
                 ids = inp.get("channelIds") or inp.get("channelHandles")
                 return "tubeai", "poolshort", hashlib.sha1(",".join(sorted(ids)).encode()).hexdigest()[:10] + f" x{len(ids)}"
             return "tubeai", "browse", ",".join(inp.get("niches") or [])
-        if name == "explore_similar_thumbnails":
+        if name == "db_get_similar_thumbnails":
             return "tubeai-thumb", "thumb", str(inp.get("video"))
         return "tubeai-other", name, json.dumps(inp, sort_keys=True)[:200]
     if server == "vidIQ":

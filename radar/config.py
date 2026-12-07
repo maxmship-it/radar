@@ -33,10 +33,10 @@ ALLOW = {
                "get_channel_title_formats", "trending_subjects", "trend_videos", "get_youtube_video_data",
                "get_video_thumbnail", "resolve_handle", "resolve_url", "health_check", "get_credit_balance",
                "save_channels", "create_folder"},
-    "TubeAI": {"explore_videos", "explore_video", "explore_channels", "explore_channel", "explore_similar_channels",
-               "explore_similar_thumbnails", "explore_niches", "mini_titles", "mini_ideas", "workspace_account"},
+    "TubeAI": {"db_search_videos", "db_get_video", "db_search_channels", "db_get_channel", "db_get_similar_channels",
+               "db_get_similar_thumbnails", "db_list_niches", "db_research_titles", "db_get_idea_material", "account_get"},
     "vidIQ": {"vidiq_balance", "vidiq_outliers", "vidiq_get_videos_by_ids", "vidiq_similar_thumbnails"},
 }
 RADAR_FOLDERS = {"Radar pool", "Radar cross-niche"}
 # calls that finish a board; still allowed after the time budget runs out
-FINISHING_TOOLS = {"vidiq_get_videos_by_ids", "get_video_daily_views", "vidiq_balance", "workspace_account", "health_check", "list_folders"}
+FINISHING_TOOLS = {"vidiq_get_videos_by_ids", "get_video_daily_views", "vidiq_balance", "account_get", "health_check", "list_folders"}

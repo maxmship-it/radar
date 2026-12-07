@@ -67,6 +67,19 @@ def build_ideas(st, con, sections):
     return out
 
 
+def older_floor(st):
+    """Part 2 view floor from the spec (older_min_views). Max may ask for one per run ("outside 100 days must have 1M+"). 0 = none."""
+    return int((st.get("spec") or {}).get("older_min_views") or 0)
+
+
+def older_name(st):
+    f = older_floor(st)
+    if not f:
+        return SECTION_NAME["older"]
+    n = f"{f // 1_000_000}M" if f % 1_000_000 == 0 else f"{f // 1000}K" if f % 1000 == 0 else f"{f:,}"
+    return f"{SECTION_NAME['older']} · {n}+ VIEWS"
+
+
 def card_videos(st, con, include_cross=False):
     subj, win = st["subject"], st["window_days"]
     foreign = bool(st["spec"].get("foreign"))
@@ -86,7 +99,10 @@ def card_videos(st, con, include_cross=False):
         b = rule.best(store.mults(con, v["id"]), v["views"])
         if not b:
             continue
-        v.update(best=b, age_days=age, section="recent" if age <= C.RECENT_DAYS else "older")
+        sec = "recent" if age <= C.RECENT_DAYS else "older"
+        if sec == "older" and (v["views"] or 0) < older_floor(st):
+            continue
+        v.update(best=b, age_days=age, section=sec)
         out.append(v)
     if include_cross:
         picks = []
@@ -168,7 +184,7 @@ def build(st, con):
                           "language": v["language"], "niche": v.get("cross_niche"), "pattern": v.get("pattern"), "yt_checked_at": v["yt_checked_at"]})
             con.execute("INSERT OR REPLACE INTO cards(run,card_no,video_id,section) VALUES(?,?,?,?)", (st["run"], no, v["id"], k))
         if items or k != "cross":
-            sections.append({"key": k, "name": SECTION_NAME[k], "items": items})
+            sections.append({"key": k, "name": older_name(st) if k == "older" else SECTION_NAME[k], "items": items})
     combos = []
     p = store.run_dir(st["run"]) / "combos.json"
     ideas = (st.get("spec") or {}).get("mode") == "ideas"
@@ -194,7 +210,7 @@ def build(st, con):
     why = partial_reasons(st, con)
     brd = {"title": f"RADAR · {st['subject'].upper()}", "mode": "ideas" if ideas else "topic", "subject": st["subject"], "run": st["run"], "date": datetime.date.today().strftime("%a %d %b %Y"),
            "window_days": st["window_days"], "partial": bool(why), "partial_reasons": why, "foreign": bool(st["spec"].get("foreign")),
-           "started_at": st["started_at"], "bucket": st["spec"].get("bucket"), "sections": sections}
+           "started_at": st["started_at"], "bucket": st["spec"].get("bucket"), "older_min_views": older_floor(st), "sections": sections}
     con.commit()
     return brd
 
@@ -221,6 +237,8 @@ def known_outlier_report(st, con, brd):
             age = store.age_days(v["upload_date"])
             if age is not None and age > st["window_days"]:
                 reason = f"outside the window ({age} days old)"
+            elif age is not None and age > C.RECENT_DAYS and (v["views"] or 0) < older_floor(st):
+                reason = f"under the {older_floor(st):,} view floor for 100 days to 18 months ({v['views']:,} views)"
             elif not rule.is_longform(v["duration_s"]):
                 reason = "under 3 minutes"
             elif v["language"] != "en":
@@ -276,6 +294,8 @@ def validate(brd, con, st):
             want = "cross" if cross else ("recent" if age <= C.RECENT_DAYS else "older")
             if s["key"] != want or (not cross and age > brd["window_days"]) or (cross and age > C.CROSS_DAYS):
                 fails.append(f"card {c['no']} is {age} days old and sits in the wrong section")
+            if s["key"] == "older" and (v["views"] or 0) < (brd.get("older_min_views") or 0):
+                fails.append(f"card {c['no']} has {v['views']:,} views, under the {brd['older_min_views']:,} floor Max set for 100 days to 18 months")
             if c["vph"] is not None and c["vph_src"] not in vphmod.SOURCE_LABEL.values():
                 fails.append(f"card {c['no']} shows views per hour from a source that is not allowed")
             if c["vph"] is not None and c["vph"] * 24 > (v["views"] or 0):

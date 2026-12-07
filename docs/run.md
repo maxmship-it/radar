@@ -37,6 +37,7 @@ Each tool has its own dialect:
 - `vidiq`: the 3 strongest descriptions of what the video is about. It matches meaning, not only titles. 5 credits a call.
 - `youtube`: every name, as people type it. Free. This is the safety net for 3 to 8 minute videos.
 - `names`: used to match titles from the pool, upload lists and memory. Include every wording.
+- `older_min_views` (optional): a view floor for Part 2 (101 days to 18 months) when Max asks for one, e.g. "outside 100 days must have 1M+" is `1000000`. Part 1 is untouched. The board drops older cards under it, names the section with the floor, and the validator fails any card under it.
 
 `python -m radar start --spec runs/<subject>-spec.json`
 

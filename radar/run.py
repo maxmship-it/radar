@@ -81,10 +81,10 @@ def out_of_time(st):
 # ---------- phase builders ----------
 def preflight_calls(st):
     return [call("vidIQ", "vidiq_balance"),
-            call("TubeAI", "workspace_account"),
+            call("TubeAI", "account_get"),
             call("Algrow", "get_folder", folder="Radar pool"),
             call("Algrow", "search_viral_videos", search="carnivore diet", content_type="longform", uploaded_within_days=30, min_outlier_score=2, min_video_views=50000, per_page=5),
-            call("TubeAI", "explore_videos", search="carnivore", minDate=_date(30), minDuration=181, minOutlier=2, minViews=50000, limit=5,
+            call("TubeAI", "db_search_videos", search="carnivore", minDate=_date(30), minDuration=181, minOutlier=2, minViews=50000, limit=5,
                  fields=["video_id", "title", "view_count", "outlier_multiplier", "published_at", "channel_id", "channel_name", "channel_subscribers", "duration_seconds", "channel_niche"])]
 
 
@@ -218,7 +218,7 @@ def keyword_calls(st, algrow=None, tubeai=None, vidiq=None, recent=False):
                             min_outlier_score=2, min_video_views=C.MIN_SEARCH_VIEWS, per_page=25, sort_by="similarity", page=1))
     if up.get("TubeAI") == "up":
         for q in (tubeai if tubeai is not None else sp.get("tubeai") or []):
-            out.append(call("TubeAI", "explore_videos", search=q, minDate=_date(d), minDuration=181, minOutlier=2, minViews=C.MIN_SEARCH_VIEWS,
+            out.append(call("TubeAI", "db_search_videos", search=q, minDate=_date(d), minDuration=181, minOutlier=2, minViews=C.MIN_SEARCH_VIEWS,
                             sortBy="view_count", limit=25, fields=TUBE_FIELDS))
     if up.get("vidIQ") == "up":
         for q in (vidiq if vidiq is not None else (sp.get("vidiq") or [])[:C.IDEAS_VIDIQ_TERMS if ideas_mode(st) else 3]):
@@ -236,7 +236,7 @@ def follow_ups(st, con):
         st["paged"].append(r["id"])
         inp = json.loads(r["params"] or "{}")
         server = "Algrow" if r["tool"] == "algrow" else "TubeAI"
-        name = "search_viral_videos" if server == "Algrow" else "explore_videos"
+        name = "search_viral_videos" if server == "Algrow" else "db_search_videos"
         if r["status"] == "error":
             k = r["cache_key"]
             if k not in st["retried"]:
@@ -456,7 +456,7 @@ def cross_calls(st, con):
             out.append(call("Algrow", "search_by_thumbnail", video_url=f"https://www.youtube.com/watch?v={v['id']}", min_views=200000, uploaded_within_days=C.CROSS_DAYS, limit=20))
     if st["tools"].get("TubeAI") == "up":
         for w in (st["spec"].get("format_words") or [])[:2]:
-            out.append(call("TubeAI", "mini_titles", search=w, show=["formats"], sort="best_performing", limit=15))
+            out.append(call("TubeAI", "db_research_titles", search=w, show=["formats"], sort="best_performing", limit=15))
     return out[:C.CROSS_MAX_CALLS]
 
 
@@ -483,7 +483,7 @@ def _emit(st, calls, con=None):
         seen.add(k)
         server, name = c["tool"].split("__")[1:]
         tool, kind, query = ingest.classify(server, name, c["input"])
-        if not retry and not st.get("no_cache") and kind not in ("vph",) and name not in ("vidiq_balance", "workspace_account", "mini_titles"):
+        if not retry and not st.get("no_cache") and kind not in ("vph",) and name not in ("vidiq_balance", "account_get", "db_research_titles"):
             r = own.execute("SELECT id, run, tool, kind, query, window_days FROM searches WHERE cache_key=? AND status='ok' AND ts>? AND run IS NOT ? ORDER BY ts DESC LIMIT 1",
                             (_key(c), time.time() - C.CACHE_DAYS * 86400, st["run"])).fetchone()
             if r:
@@ -638,7 +638,15 @@ def _advance(st, con):
             for r in con.execute("SELECT video_id FROM known_outliers WHERE subject=?", (st["subject"],)):
                 if r["video_id"] not in st["extra_ids"]:
                     st["extra_ids"].append(r["video_id"])
-            left = verify_and_filter(st, con)
+            if out_of_time(st):
+                # the time budget is spent: label what is already checked, never start another 7 minute YouTube pass
+                if not st.get("label2_cut"):
+                    st["label2_cut"] = True
+                    n = sum(1 for i in candidate_ids(st, con, False)
+                            if (con.execute("SELECT yt_checked_at FROM videos WHERE id=?", (i,)).fetchone()["yt_checked_at"] or 0) < st["started_at"])
+                    st["notes"].append(f"Stopped checking candidates on YouTube at the {budget_s(st) // 60} minute budget. {n} lower-view candidates were never checked, so smaller outliers may be missing.")
+            else:
+                verify_and_filter(st, con)
             q = label_queue(st, con)
             if q:
                 st["after_label"] = "label2"
