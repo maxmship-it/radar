@@ -1,0 +1,41 @@
+[
+ {
+  "tool": "mcp__vidIQ__vidiq_outliers",
+  "input": {
+   "keyword": "fake foods you're probably buying every week",
+   "contentType": "long",
+   "publishedWithin": "threeMonths",
+   "minViews": 50000,
+   "limit": 50,
+   "language": "en"
+  }
+ },
+ {
+  "tool": "mcp__Algrow__search_viral_videos",
+  "input": {
+   "content_type": "longform",
+   "min_outlier_score": 2,
+   "min_video_views": 50000,
+   "page": 4,
+   "per_page": 25,
+   "search": "fake foods you're eating",
+   "sort_by": "similarity",
+   "uploaded_within_days": 548,
+   "user_goal": "find outlier videos"
+  }
+ },
+ {
+  "tool": "mcp__Algrow__search_viral_videos",
+  "input": {
+   "content_type": "longform",
+   "min_outlier_score": 2,
+   "min_video_views": 50000,
+   "page": 3,
+   "per_page": 25,
+   "search": "something is wrong with our food",
+   "sort_by": "similarity",
+   "uploaded_within_days": 548,
+   "user_goal": "find outlier videos"
+  }
+ }
+]
