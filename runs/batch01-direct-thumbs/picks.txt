@@ -1,0 +1,80 @@
+1	A_elTqPDUK4	The stuck belly	STILL STUCK?	Same pointing pose and the two blue silhouettes. Make both waists identical so the stall reads instantly.
+1	QtVvhEeHKcI	Lose this	LOSE THIS	Swap in your own before and after torso. Keep the blue highlight on the belly and the two curved arrows.
+1	4gmBuyJHOMk	Day 1 vs day 7	DAY 1 / DAY 30	Exact title format match. Keep the low and full battery icons. Change the day labels to fit your timeline.
+1	A1tyhN1NCdA	Stop 16:8	STOP 16:8	Use for the fasting mistake title. Keep the three time panels and circle the one that stalls fat loss.
+1	LZ8ihAntvbI	Not 16:8	NOT 16:8	Four-box grid of fasting types. Swap one box for a steak to tie it to carnivore.
+2	pr7HAyCaGpM	30, 20, 12 percent	STUCK AT 20%	Three-stage body fat lineup. Put a red X or a wall between 20% and 12% for the "couldn't get below" titles.
+2	EIlBN_9oyQk	One egg vs a meat mountain	HOW MUCH?	Day 1 plate vs Day 7 pile. Swap the pile for steak and ground beef for "How much meat do you really need".
+2	CH6LFYHvD5g	The calorie lineup	[number] kcal	Bodies under calorie labels. Ideal for the "eat as much as you want" lie title.
+2	ad2w597_Yc0	Numbers on a kitchen shot	[number]g FAT : [number]g PROTEIN	You standing in your kitchen with the ratio as the big text. Keep the food on the counter.
+3	mvM1mtnYJmc	Questionable lean meat	TOO LEAN?	Lone chicken breast in smoke with a question. Makes a lean cut look suspicious in one glance.
+3	JKkmwIUk0ds	Chicken vs steak split	CARNIVORES GET THIS WRONG	Carnivore title outlier. Split pan with chicken and steak, skeptical face on the right. Direct swap.
+3	7KlGn0p14Ck	Eat only protein	ONLY PROTEIN?	Big two-word text around your face. Add a question mark to flip it into the mistake.
+3	cIv63S_wtuQ	Carnivores are wrong	PROTEIN MISTAKE	Steak above a red label. Replace the two faces with yours.
+4	yaKvxW3otho	Eat more butter	EAT MORE FAT.	Carnivore title outlier. You at a table behind a plate of butter, three-line text. Near one-to-one swap.
+4	7gNQa2UxVmk	Pure fat results	MORE FAT = LESS FAT?	Carnivore title outlier. Butter-sculpted FAT word is the hook. Keep the texture, change the words.
+4	UTEbFKZW1Gc	The fat truth	THE FAT PARADOX	Belly vs abs split. Swap the title words. No face needed.
+4	1oqlL6178w8	Eat larger meals	EAT THIS INSTEAD.	Carnivore title outlier. Suit, steak and eggs, same three-line layout as the butter one.
+6	31HgHtSWvfU	Not bread	not sugar	Carnivore title outlier, 1.8M. Carnivore French toast stack with an underlined "not". Direct fit for the cravings titles.
+6	G1Z4703YstY	Not willpower	NOT WILLPOWER	Brain, stopwatch and temptations on one side, your hand on your temple. Fits "You won't like it".
+6	Tly9QFHZlK4	They tricked you	THEY TRICKED YOU	Night-time craving scene with a giant snack. Recognizable craving in one glance.
+6	Cy2GpJEvb8Y	Drink this	EAT THIS IF YOU CRAVE SUGAR	Big left-side text and one action in the kitchen. Swap the drink for a carnivore food.
+7	Te2tWuvvA3A	Low vs full battery	DAY 1 / DAY 7	Split face with red and green batteries. Direct swap for the energy titles.
+7	99VmySFleMY	Not carnivore	NOT MORE MEAT	Carnivore title outlier. Close-up drinking shot with a pointed arrow. Swap the glass for salt water.
+7	DssW1zZ6ukE	No wonder you're tired	No Wonder You're Tired!	Holding up the missing thing. Swap the water bottle for a salt shaker.
+7	GkC-3dYGZfA	Still thirsty	STILL TIRED	Collapsed in the desert among bottles. Strong for electrolytes and salt.
+8	UOTAhJv-_CI	This is not yogurt	this is not dairy?	One tipped dairy product as the hero, you peeking from the side. Works for a single wedge of cheese too.
+8	SCLkRdK-7No	This is not milk	IS DAIRY RUINING IT?	Spilled carton on a counter, big yellow text. No face needed.
+8	sCfW1zknxhs	I quit	i quit	Carnivore title outlier. Food in each hand. Swap to cheese and a glass of milk.
+8	6lg1AeCq8Ko	Aged cheese lineup	[number] months	Four wedges in a row with a thinking face. Clean single-product dairy shot.
+9	yaKvxW3otho	Eat more butter	UNLIMITED BUTTER?	Carnivore title outlier. Already the exact concept. Change the text to the quantity question.
+9	dQClzkJJ5xk	Fake butter	HOW MUCH BUTTER?	Butter block the same size as your face, gloved point. Butter gets equal visual weight.
+9	1cXQQhcKvYI	Giant butter block	UNLIMITED?	Huge butter slab in the foreground, you pointing at it.
+9	EbAYY2B-x1Q	Melting butter	TOO MUCH?	Pack with butter melting out. No face. Use if you want a product-only test.
+10	aWhxfJMUOkA	Weight loss stopped	FAT LOSS STOPPED?	Scale reading plus a flat red trend line. Swap the pens for a steak.
+10	83W49THZXKU	You're doing this wrong	YOU'RE DOING THIS WRONG	Point at one product. One product, one action, as the note asks.
+10	2Fmx-iHsKYg	Seriously, just sit	SERIOUSLY, JUST [action]	"Give me 5 minutes" outlier. One simple action, short text.
+10	M1Im9q19CrE	Gone	GONE	Zoom circle on belly fat with a line to the lean result.
+11	Upobu0AZggA	Keto vs Mediterranean	KETO VS CALORIES	Two labeled food spreads with you pointing both ways. Direct swap of the labels.
+11	dr2GiPg1uUg	1 cal vs 19,683 cal	[number] CAL	Tiny plate vs huge junk pile. Calorie counting made visual.
+11	EuGa48eVId0	Two food mountains	KETO / COUNTING	Two contrasting food piles with you in the middle. Keeps the winner hidden.
+11	PoSIqBgAl14	You won't eat carbs after this	you won't count calories after this	Face plus three-line text. Study-reaction format.
+12	YF1uZDqhw_U	Insulin? lean vs fat lion	INSULIN?	Same character twice, lean vs fat. Clear store vs burn decision.
+12	hKROcj5Hpv8	Insulin trick	INSULIN DECIDES	Glucose curves on food. Simple science look with you pointing up.
+12	23CYhaXRiZ4	Red vs green reading	STORE / BURN	Two readings, red and green. Change numbers to [number].
+12	mHER6vAr1bg	Before and after belly	before / after	Split belly vs abs with faces. Good for the 100 year study title.
+14	rUK16jkca7k	Only eating meat	ONLY BEEF FOR 30 DAYS	Raw steak held to camera with dripping red text. Direct Lion Diet swap.
+14	d1rC2a7o1Mk	Only meat for years	ONLY BEEF, SALT, WATER	Carnivore title outlier from the Lion Diet's best-known face. Talking head with three-line text.
+14	qv2lqEvBvZk	Hour 100 meat spread	day 30	Carnivore title outlier. You behind a table of raw meat with a time stamp.
+14	H-8w1ExgeNQ	Day 1 vs day 30 verdict	THE VERDICT	Carnivore title outlier. Day 1 steak, day 30 reading lab results. Use your diary on the last day.
+14	hmBCXFJoUcY	5 days. Only this.	30 DAYS. ONLY THIS.	7.7M. Hold up one food between two faces. Swap the tin for a steak.
+15	A1tyhN1NCdA	16, 24, 72 hours	72 HOURS	Three time panels on the body. Circle 72 hours.
+15	DVlhy4-MRtg	The clock	WHEN YOU STOP EATING FOR 72 HOURS	8.1M. Huge text plus a clock over a plate. Hour-by-hour feel.
+15	EHuK8ftukSM	How long without eating	HOUR 72	Thin and starving vs eating. Shows the body change of a long fast.
+15	uwxEb8i9Hmc	No food	NO FOOD FOR 72 HOURS	Night scene with red stacked text. Strong challenge framing.
+24	BZPN33hjHOw	Good? Bad?	CARNIVORES ADDING THIS?	Carnivore title outlier, exact title format. Pizza and steak in each hand. Swap pizza for a jar of sauerkraut.
+24	UAx4HdFm31I	Lineup with one food	FERMENTED VEG?	Carnivore title outlier. Row of known carnivore faces with one food up front. Swap steak for a jar.
+24	6iCKY1AdEz4	Everyone's quitting	EVERYONE'S ADDING THIS	Carnivore title outlier. Lineup of carnivore faces with arrows.
+24	IscA5jgE-Xs	The jar	[jar only]	Big fermented jar in the foreground. Put a steak next to it.
+26	UTCyj0g5Gog	Natural vs steroids	36 EGGS VS STEROIDS	3M. Two physiques at a kitchen table with calorie numbers. Swap plates for eggs.
+26	5PK9eumioR0	Day 7 with syringe	36 EGGS A DAY	Food spread with a syringe. Swap the plate for a mountain of eggs.
+26	tjPkenzTNt4	A pile of eggs	I HAD TO TRY THIS	Big egg pile between two faces. Make it 36.
+26	9tGHqCgdKAY	4 eggs a day	36 EGGS A DAY	Doctor and a plate of eggs with big yellow text. Change 4 to 36.
+26	IQ9-P0ncR1A	This is tren	THIS IS EGGS	Face with a vial, bodybuilders behind. Treat the steroid comparison as a question.
+37	JKkmwIUk0ds	Chicken vs steak	CHICKEN ON CARNIVORE?	Carnivore title outlier. Chicken and steak split with a skeptical face. Direct swap.
+37	1m9ReeKwJ4I	Row of chicken breasts	Breasts are the problem.	Six breasts on a board, you behind them. Chicken reads before the text.
+37	mvM1mtnYJmc	Lone chicken breast	STOP EATING THIS?	Chicken breast in smoke. Works for "Stop Eating THIS".
+37	K0jR1WknmMY	Not real chicken	STOP EATING CHICKEN	Glossy product shot with huge yellow text. No face.
+38	ZB4NAuLLCHg	Why not eat?	EXPLAIN THIS	6.4M. Cartoon comparison of two animals. Swap in a human vs herbivore stomach.
+38	d8lMW1uDN4s	Rotten meat?	STOMACH ACID?	Cartoon caveman with meat. Simple anatomy question.
+38	mNVbD8CMW6k	They were right	THEY WERE RIGHT!	Carnivore title outlier. Three faces with fire and big bottom text.
+38	VK1DzepXmKc	Steak with a sign	EXPLAIN THIS	Carnivore title outlier. Steak with a sign. Replace the caution sign with a pH 1.5 label.
+39	S89Qd06Iyu8	Clove + coffee?	SUGAR + COFFEE?	9M. Coffee cup in front, one thing held up to the camera. Swap the clove for a sugar cube.
+39	KPigGh9_gbU	Coffee with organs	10 MIN LATER...	Coffee with numbered organs. Swap the clove for sugar.
+39	DLSLw56IqS4	Coffee into the belly	EVERY MORNING	Cartoon drinking coffee straight into the gut. Use for the belly fat titles.
+39	9zTwRW1Tm2g	Spoon of sugar and coffee	SUGAR + CAFFEINE	Spoon of white powder, coffee cup and a glucose chart. Change the line to spike up.
+62	h_5EWE1MM9U	Running vs walking	WALKING ISN'T WORKING	Two animated bodies side by side. Swap labels for walking wrong vs right.
+62	BL3vZdk61to	40% vs 80% burn	[number]% BURN	Treadmill vs walk with highlighted bellies. Pace comparison.
+62	GnNzH39TgNs	Stop walking after meals	WALK LIKE THIS AFTER EATING	Whiteboard science and a point. For the post-meal title.
+62	xRekEVBrlTs	Stop doing 10,000 steps	STOP DOING THIS	Treadmill in black and white with color on you.
+62	C-KqNLIKrXM	10,000 steps is dead	10,000 STEPS ISN'T BURNING FAT	6.7M. Belly to abs circles with big text.
