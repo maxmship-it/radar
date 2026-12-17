@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Batch 01 • Directly usable thumbnails</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b2729;background:#f6f7f4;font:15px/1.45 system-ui,sans-serif;--g:#11634f;--line:#dbe0da;--mut:#556460}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:#fff;padding:7px 11px;border-radius:8px;cursor:pointer}button:hover,select:hover{border-color:var(--g)}button.on{background:#164f42;border-color:#164f42;color:#fff}
+a{color:inherit;text-decoration:none}a:hover{color:#0b6953;text-decoration:underline}h1,h2,h3,p{margin:0}
+aside{background:#112c29;color:#fff;position:fixed;inset:0 auto 0 0;width:250px;padding:22px 12px;overflow:auto}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.6px;padding:0 10px}.sub{font:650 11px/1.6 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#a7c6b7;padding:6px 10px 14px;border-bottom:1px solid #36504e;margin-bottom:12px}
+aside button{border:0;background:transparent;width:100%;display:flex;gap:9px;text-align:left;color:#e0ece8;font-size:13px;padding:7px 10px;margin:1px 0}aside button:hover{background:#284844}aside button.on{background:#d2f89c;color:#143b2d;font-weight:700}aside button span{font:12px monospace;opacity:.7}aside button i{margin-left:auto;font:11px monospace;opacity:.8}
+main{margin-left:250px}header{padding:22px 3.5% 10px}.k{font:650 11px/1.6 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--g)}
+h1{font-size:clamp(26px,3vw,40px);letter-spacing:-1.4px;line-height:1.15;margin:6px 0 8px}header p{color:var(--mut);max-width:900px;font-size:14px}
+#tools{background:#f6f7f4;position:sticky;top:0;z-index:3;padding:10px 3.5%;border-bottom:1px solid var(--line);display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:13px}#q{flex:1;min-width:180px}#status{margin-left:auto;color:var(--mut);font-size:12px}
+#res{padding:0 3.5% 80px}section{padding:20px 0 30px;border-bottom:1px solid #bac8c1}h2{font-size:25px;letter-spacing:-.7px;margin:3px 0 8px}
+.about{color:#3d524d;font-size:14px;margin:0 0 10px;max-width:980px}.titles{padding-left:34px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px 9px 34px;margin-bottom:16px;font-size:14px;max-width:980px}.titles li{margin:3px 0}.titles small{color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+article{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}article:hover{border-color:#99b6a7}
+.pic{position:relative;display:block;background:#172521;aspect-ratio:16/9;cursor:zoom-in}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic b{position:absolute;right:7px;bottom:7px;background:#000c;color:#fff;padding:2px 5px;border-radius:5px;font:600 12px system-ui}
+.body{padding:12px 14px 8px;flex:1}.badges{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.tag{font-size:11px;font-weight:650;border-radius:5px;padding:3px 7px;background:#dff2e8;color:#245d53}.tag.first{background:#d1f89b;color:#194727}.tag.r2{background:#163f35;color:#d9fba8}.tag.r1{background:#eceee9;color:#5b6662}.tag.c{background:#f5edd9;color:#795716}.tag.m{background:#e4effb;color:#265681}
+.hook{font-weight:700;font-size:16px}.why{font-size:13.5px;color:#334744;margin:5px 0 8px}.words{font-weight:800;font-size:14px;background:#fff7d6;border-left:4px solid #f0c419;padding:6px 9px;border-radius:4px}.words small{display:block;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:1px;color:#8a6d0b}
+.origin{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.origin .ch{font-size:12.5px;color:var(--g);font-weight:650}.origin h3{font-size:14px;line-height:1.3;margin:2px 0 4px}.stats{font-size:12.5px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap}.stats strong{color:#1b2729}
+.foot{padding:0 14px 12px;display:flex;gap:6px;flex-wrap:wrap;font-size:12px}.foot button,.foot a{padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}.fav{margin-left:auto;font-size:16px;line-height:1}.fav.on{background:#164f42;color:#e3ffb3}
+dialog{max-width:min(1100px,96vw);border:0;border-radius:14px;padding:14px}dialog img{display:block;width:100%;margin-bottom:10px}dialog::backdrop{background:#0c2320d0}.dlg{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+details{margin-top:8px;font-size:12.5px;color:#415a54}summary{cursor:pointer;font-weight:600}
+@media(max-width:1000px){aside{display:none}main{margin:0}}
+</style></head><body>
+<aside><div class="brand">▶ Direct thumbnails</div><div class="sub">Batch 01 · __N__ picks</div><nav id="nav"></nav></aside>
+<main><header><div class="k">__NV__ videos · __N__ thumbnails · in posting order · checked live on YouTube 17 Dec 2026</div><h1>Directly usable thumbnails, Batch 01 (both runs combined)</h1>
+<p>Every card is a real video from the last 12 months whose thumbnail you can swap almost one to one for your title. Rule used: title says "carnivore" and has 100K+ views, or 500K+ views otherwise. Long form, English audio. Rebuilt from your Second Channel doc: videos run in posting order (Dec 17 to Jan 4), titles are the doc's, and every swap note is tied to what that script actually says. In each video, the thumbnails found in run 2 (with the script context) come first, marked "Run 2 find". The run 1 finds follow, with their notes updated to the script. Click a thumbnail to enlarge, save the JPG, then copy the edit prompt.</p>
+<details><summary>How these were chosen</summary><p>Round 1 searched YouTube directly (signed out) on 6 to 8 phrasings per video. Round 2 ran 244 more searches built from each script's points (leg cramps, RFK Jr, 300g protein, 36 eggs, autophagy, 717,000 steps and so on) plus every outlier named in the doc. Outliers the doc names that are over a year old (Berg's 72-hour fast, Ben Azadi's "Doctors Can't Explain This", the 36 eggs Gironda video) fail the date rule and are left out. I looked at the thumbnails of the best-fitting ~200 and kept only the ones where the layout itself carries your title, not just the topic. Titles, views, dates and lengths were re-checked on YouTube for every card. Numbers in the suggested text are written [number] where you need to check them.</p></details></header>
+<div id="tools"><input id="q" type="search" placeholder="Search titles, concepts, channels"><select id="sort"><option value="fit">Best fit first</option><option value="views">Most views</option><option value="new">Newest first</option></select><label><input type="checkbox" id="carn"> Carnivore titles only</label><button id="save">☆ Shortlist</button><button id="csv">Export CSV</button><span id="status"></span></div>
+<div id="res"></div></main>
+<dialog id="dlg"><img alt=""><div class="dlg"><b></b><span><a id="dl" download>Save JPG</a> · <a id="yt" target="_blank" rel="noopener noreferrer">Open on YouTube</a></span><form method="dialog"><button>Close</button></form></div></dialog>
+<script>
+const D=__DATA__;const C=D.cards,G=D.groups,IM=D.im;
+const $=s=>document.getElementById(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),pad=n=>('0'+n).slice(-2),
+dur=s=>s>=3600?Math.floor(s/3600)+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60):Math.floor(s/60)+':'+pad(s%60),fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':Math.round(n/1e3)+'K',
+yt=i=>'https://www.youtube.com/watch?v='+C[i].id,fname=i=>'B01-'+pad(C[i].g)+'-'+C[i].rank+'-'+C[i].id+'.jpg';
+let focus=0,star=false,stars=new Set();try{stars=new Set(JSON.parse(localStorage.b01comb||'[]'))}catch{}
+function card(i){const v=C[i],d=new Date(v.date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}),on=stars.has(v.id+v.g);
+return `<article><div class="pic" data-zoom="${i}"><img loading="lazy" src="${IM[v.id]}" alt="${esc(v.title)}"><b>${dur(v.d)}</b></div><div class="body"><div class="badges"><span class="tag ${v.rank==1?'first':''}">${v.rank==1?'First pick':'Option '+v.rank}</span><span class="tag ${v.r==2?'r2':'r1'}">${v.r==2?'Run 2 find':'Run 1 find'}</span>${v.carn?'<span class="tag c">Carnivore title</span>':''}${v.v>=1e6?'<span class="tag m">1M+</span>':''}${v.w<1000?'<span class="tag">480px</span>':''}</div>
+<div class="hook">${esc(v.hook)}</div><p class="why">${esc(v.why)}</p><div class="words"><small>YOUR TEXT</small>${esc(v.copy)}</div>
+<details><summary>Edit prompt</summary><p>${esc(v.prompt)}</p></details>
+<div class="origin"><div class="ch">${esc(v.ch)}</div><h3><a href="${yt(i)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a></h3><div class="stats"><strong>${v.v.toLocaleString('en-US')} views</strong><span>${d}</span></div></div></div>
+<div class="foot"><button data-copy="${i}">Copy prompt</button><a href="${IM[v.id]}" download="${fname(i)}">Save JPG</a><a href="${yt(i)}" target="_blank" rel="noopener noreferrer">YouTube</a><button class="fav ${on?'on':''}" data-star="${v.id+v.g}">${on?'★':'☆'}</button></div></article>`}
+function draw(){const q=$('q').value.toLowerCase().trim(),srt=$('sort').value,co=$('carn').checked;let n=0,h='';
+$('nav').innerHTML=[{n:0,name:'All videos',ids:C.map((_,i)=>i)},...G].map(g=>`<button data-n="${g.n}" class="${focus===g.n?'on':''}"><span>${g.n?g.date.replace('Dec ','D').replace('Jan ','J'):'▦'}</span>${esc(g.name)}<i>${g.ids.length}</i></button>`).join('');
+for(const g of G){if(focus&&g.n!==focus)continue;let ids=g.ids.filter(i=>{const v=C[i];if(co&&!v.carn)return false;if(star&&!stars.has(v.id+v.g))return false;return !q||[v.title,v.ch,v.hook,v.why,v.copy,g.name,...g.t].join(' ').toLowerCase().includes(q)});
+if(!ids.length)continue;ids.sort((a,b)=>srt=='views'?C[b].v-C[a].v:srt=='new'?C[b].date.localeCompare(C[a].date):C[a].rank-C[b].rank);n+=ids.length;
+h+=`<section><div class="k">Posts ${esc(g.date)} · #${g.pos} · Video ${pad(g.n)}</div><h2>${esc(g.name)}</h2><p class="about">${esc(g.about)}</p><ol class="titles"><small>Titles from the doc</small>${g.t.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol><div class="grid">${ids.map(card).join('')}</div></section>`}
+$('res').innerHTML=h||'<p style="padding:60px 0">Nothing matches.</p>';$('status').textContent=n+' thumbnails';$('save').className=star?'on':'';$('save').textContent=(star?'★':'☆')+' Shortlist ('+stars.size+')'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-n],[data-zoom],[data-copy],[data-star]');if(!t)return;
+if(t.dataset.n!==undefined){focus=+t.dataset.n;draw();scrollTo(0,0)}
+else if(t.dataset.zoom){const i=+t.dataset.zoom,v=C[i];$('dlg').querySelector('img').src=IM[v.id];$('dlg').querySelector('b').textContent=v.title;$('dl').href=IM[v.id];$('dl').download=fname(i);$('yt').href=yt(i);$('dlg').showModal()}
+else if(t.dataset.copy){navigator.clipboard.writeText(C[+t.dataset.copy].prompt).then(()=>{t.textContent='Copied';setTimeout(()=>t.textContent='Copy prompt',1200)})}
+else if(t.dataset.star){const k=t.dataset.star;stars.has(k)?stars.delete(k):stars.add(k);try{localStorage.b01comb=JSON.stringify([...stars])}catch{}draw()}});
+['q','sort','carn'].forEach(x=>$(x).addEventListener('input',draw));$('save').onclick=()=>{star=!star;draw()};
+$('csv').onclick=()=>{const rows=[['video','video_name','rank','your_text','concept','how_to_swap','source_title','channel','views','date','url']];
+for(const g of G)for(const i of g.ids){const v=C[i];if(star&&!stars.has(v.id+v.g))continue;rows.push([g.n,g.name,v.rank,v.copy,v.hook,v.why,v.title,v.ch,v.v,v.date,yt(i)])}
+const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='batch01-direct-thumbnails.csv';a.click()};
+draw();
+</script></body></html>
