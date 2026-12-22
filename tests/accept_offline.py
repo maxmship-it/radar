@@ -56,6 +56,13 @@ for row in rows:
     if v["yt_status"] == "ok" and v["language"] not in ("en", "unknown") and (v["duration_s"] or 0) >= 180:
         foreign = dict(v)
         break
+from radar import yt as _yt
+_desc = "This is the plan that I use with my clients and it will help you build muscle if you have not seen results in the gym for years"
+_caps = lambda *ks: {"automatic_captions": {k + "-orig": [] for k in ks}, "description": _desc}
+check("6d an auto-dubbed English video is English, not the first dub in the alphabet", _yt.detect_language(_caps("ar", "bn", "en", "hi"))[0] == "en")
+check("6e one speech track still decides on its own", _yt.detect_language(_caps("es"))[0] == "es" and _yt.detect_language(_caps("en"))[0] == "en")
+check("6f dubs with no English track are not English", _yt.detect_language(_caps("ar", "bn", "hi"))[0] == "xx")
+
 if foreign:
     con = store.db()
     con.execute("UPDATE videos SET title='How To Lose Visceral Fat Fast (Doctor Explains)' WHERE id=?", (foreign["id"],))   # as if a tool handed us a translated title

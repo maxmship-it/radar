@@ -57,8 +57,14 @@ def detect_language(info):
         return ("en" if lang.startswith("en") else lang.split("-")[0]), f"audio language {info.get('language')}"
     auto = list((info.get("automatic_captions") or {}).keys())
     orig = [k[:-5] for k in auto if k.endswith("-orig")]
-    if orig:
+    if len(orig) == 1:
         return ("en" if orig[0].lower().startswith("en") else orig[0].split("-")[0]), f"speech recognised as {orig[0]}"
+    # Several speech tracks means YouTube auto-dubbed the video. They come back in alphabetical order, so the first one
+    # (often Arabic) says nothing about the original. Without an English track it is not English. Otherwise the description decides.
+    if orig and not any(k.lower().startswith("en") for k in orig):
+        return "xx", f"dubbed into {len(orig)} languages, none of them English"
+    if len(orig) == 2:
+        return "unknown", f"two speech tracks ({', '.join(orig)}) and YouTube does not say which is the original"
     desc = (info.get("description") or "")[:800]
     text = f"{info.get('title') or ''} {desc}"
     letters = [c for c in text if c.isalpha()]

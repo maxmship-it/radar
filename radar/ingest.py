@@ -51,6 +51,8 @@ def to_obj(resp, depth=0):
                 return to_obj(open(big.group(1), encoding="utf-8").read(), depth + 1)
             except Exception as e:
                 return None, f"large result file could not be read: {e}"
+        if "videoId `" in s and not s.startswith(("{", "[")):
+            return {"answer": s}, None      # vidIQ (Dec 2026) sends its formatted text bare, not inside {"answer": ...}
         try:
             o = json.loads(s)
         except Exception:
@@ -149,13 +151,34 @@ def vidiq_answer_rows(text):
         mult = re.search(r"([\d.,]+)x breakout", blk)
         vph = re.search(r"([\d.,]+[KMB]?) views/hour", blk)
         pub = re.search(r"published (\d{4}-\d{2}-\d{2})", blk)
-        dur = re.search(r"· (\d+(?::\d\d){1,2})\s*$", (re.search(r"\*\*Details:\*\*.*", blk) or re.match("", "")).group(0) or "", re.M)
+        dur = re.search(r"· (\d+(?::\d\d){1,2})\s*(?:·.*)?$", (re.search(r"\*\*Details:\*\*.*", blk) or re.match("", "")).group(0) or "", re.M)
         rows.append({"video_id": vid.group(1), "title": t.group(1).strip(), "channel_name": ch.group(1) if ch else None,
                      "subscriber_count": _kmb(ch.group(2)) if ch else None, "channel_id": cid.group(1) if cid else None,
                      "view_count": _kmb(views.group(1)) if views else None, "breakoutScore": _kmb(mult.group(1)) if mult else None,
                      "vph": _kmb(vph.group(1)) if vph else None, "published_at": pub.group(1) if pub else None,
                      "duration": dur.group(1) if dur else None, "country": country.group(1) if country else None})
     return rows
+
+
+def expand_columns(o, chans=None):
+    """Algrow (Dec 2026) sends tables as {"columns": [...], "rows": [[...]]} with channel names in a separate
+    "channel_info" map. Turn them back into one dict per row, with the channel's name and subscribers on it."""
+    if isinstance(o, list):
+        return [expand_columns(x, chans) for x in o]
+    if not isinstance(o, dict):
+        return o
+    if isinstance(o.get("channel_info"), dict):
+        chans = o["channel_info"]
+    cols, rows = o.get("columns"), o.get("rows")
+    if isinstance(cols, list) and isinstance(rows, list) and all(isinstance(r, list) for r in rows):
+        out = []
+        for r in rows:
+            d = dict(zip(cols, r))
+            for k, v in ((chans or {}).get(d.get("channel_id")) or {}).items():
+                d.setdefault(k, v)
+            out.append(d)
+        return out
+    return {k: expand_columns(v, chans) for k, v in o.items()}
 
 
 def find_rows(obj):
@@ -205,7 +228,7 @@ def classify(server, name, inp):
             return "algrow-chan", "channel", str(inp.get("channel_id"))
         return "algrow-other", name, json.dumps(inp, sort_keys=True)[:200]
     if server == "TubeAI":
-        if name == "explore_videos":
+        if name == "db_search_videos":
             if inp.get("search"):
                 return "tubeai", "keyword", str(inp["search"])
             if inp.get("similarToHandle"):
@@ -214,7 +237,7 @@ def classify(server, name, inp):
                 ids = inp.get("channelIds") or inp.get("channelHandles")
                 return "tubeai", "poolshort", hashlib.sha1(",".join(sorted(ids)).encode()).hexdigest()[:10] + f" x{len(ids)}"
             return "tubeai", "browse", ",".join(inp.get("niches") or [])
-        if name == "explore_similar_thumbnails":
+        if name == "db_get_similar_thumbnails":
             return "tubeai-thumb", "thumb", str(inp.get("video"))
         return "tubeai-other", name, json.dumps(inp, sort_keys=True)[:200]
     if server == "vidIQ":
@@ -260,6 +283,7 @@ def cache_key(server, name, inp):
 def normalize(server, name, inp, resp):
     tool, kind, query = classify(server, name, inp)
     obj, bad = to_obj(resp)
+    obj = expand_columns(obj)
     meta = {"tool": tool, "kind": kind, "query": query, "error": None, "more": False, "cursor": None, "notices": [], "page": int((inp or {}).get("page") or 1)}
     text = (json.dumps(obj)[:4000] if obj is not None else (bad or "")).lower()
     if obj is None:

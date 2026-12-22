@@ -76,7 +76,7 @@ def pre(d):
     # dead routes
     if name == "search_by_thumbnail" and not (inp.get("video_url") or inp.get("image_url")):
         deny("Algrow thumbnail search by text description has returned nothing in 34 tries. Pass video_url instead.")
-    if server == "TubeAI" and name == "explore_videos" and inp.get("search"):
+    if server == "TubeAI" and name == "db_search_videos" and inp.get("search"):
         if len(str(inp["search"]).split()) > 2:
             deny("TubeAI returns nothing for long phrases. Use one or two words.")
         if int(inp.get("limit") or 50) > 25:

@@ -207,8 +207,9 @@ def render_html(board):
             continue
         if sec["key"] == "combos":
             if sec["items"]:
-                body = "".join(combo(i, c) for i, c in enumerate(sec["items"], 1))
-                pages.append((sec["name"], "Your title · thumbnail words · your image · the real outlier it is modeled on", f'<div class="combos">{body}</div>'))
+                for j in range(0, len(sec["items"]), 10):
+                    body = "".join(combo(j + x, c) for x, c in enumerate(sec["items"][j:j + 10], 1))
+                    pages.append((sec["name"], "Your title · thumbnail words · your image · the real outlier it is modeled on", f'<div class="combos">{body}</div>'))
             continue
         n = len(sec["items"])
         meta = f"{n} outlier{'s' if n != 1 else ''} · most views first"

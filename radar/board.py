@@ -18,6 +18,11 @@ FINAL = ("combos", "ideas")
 OPINION = {"written": "YOUR VIEW ON FILE", "common sense": "FITS YOUR VIEWS", "check": "YOUR VIEW?"}
 
 
+def max_combos(st):
+    """10 by default. A run may ask for up to 20 in its spec when Max asks for more ("max_combos")."""
+    return min(20, int((st.get("spec") or {}).get("max_combos") or C.MAX_COMBOS))
+
+
 def own_videos():
     """Max's own long-form uploads: id -> (title, views). From the Studio export, then catalogue.json."""
     import csv
@@ -177,7 +182,7 @@ def build(st, con):
         sections.append({"key": "ideas", "name": f"{len(items)} VIDEO IDEAS" if len(items) != C.MAX_IDEAS else SECTION_NAME["ideas"], "items": items})
     elif p.exists():
         by_id = {c["vid"]: c for s in sections for c in s["items"]}
-        for c in json.loads(p.read_text())[:C.MAX_COMBOS]:
+        for c in json.loads(p.read_text())[:max_combos(st)]:
             m = by_id.get(c.get("model_vid"))
             row = dict(title=c.get("title", ""), thumb_words=c.get("thumb_words", ""), image_line=c.get("image_line", ""), model_vid=c.get("model_vid"), depends=c.get("depends"))
             if m:
@@ -285,8 +290,8 @@ def validate(brd, con, st):
     if nos != list(range(1, len(nos) + 1)):
         fails.append("card numbers do not run 1, 2, 3 straight through the board")
     combos = brd["sections"][-1]["items"] if brd["sections"] and brd["sections"][-1]["key"] == "combos" else []
-    if len(combos) > C.MAX_COMBOS:
-        fails.append("more than 10 combos")
+    if len(combos) > max_combos(st):
+        fails.append(f"more than {max_combos(st)} combos")
     if not combos and brd.get("mode") != "ideas":
         warns.append("no combos were written")
     used = {}

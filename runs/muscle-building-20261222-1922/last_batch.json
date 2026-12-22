@@ -1,0 +1,16 @@
+[
+ {
+  "tool": "mcp__vidIQ__vidiq_get_videos_by_ids",
+  "input": {
+   "videoIds": [
+    "Y9gIbZoQrKY",
+    "IPdDT5-Rpt0",
+    "2jzwNiXU_XI",
+    "prXJ9mbHoj8",
+    "UcoAMxUUj2E",
+    "q2HOazl8f5o",
+    "v3XFpqE3ktg"
+   ]
+  }
+ }
+]
