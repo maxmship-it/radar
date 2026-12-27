@@ -1,0 +1,69 @@
+[
+ {
+  "title": "If You Don't Understand Nitrates, You Don't Understand Bacon",
+  "thumb_words": "How Nitrates Work",
+  "image_line": "Max on the left, chalkboard behind him drawing celery to nitrite to bacon to body",
+  "model_vid": "1kFV1Td2BQs"
+ },
+ {
+  "title": "Once You Understand Nitrates, You'll NEVER Look At Bacon The Same",
+  "thumb_words": "The Nitrate Effect",
+  "image_line": "Overhead of one strip of bacon, black and white, chalk notes and arrows all around it",
+  "model_vid": "TJ-FvOkXYns"
+ },
+ {
+  "title": "If You Don't Understand Relative Risk, You Don't Understand Bacon And Cancer",
+  "thumb_words": "[number]% Of What?",
+  "image_line": "Max leaning on a whiteboard, two hand-drawn bars comparing relative and absolute risk",
+  "model_vid": "cZSkucl4Png",
+  "depends": "Needs a section on relative versus absolute risk"
+ },
+ {
+  "title": "If You Don't Understand Celery Powder, You Don't Understand \"Uncured\" Bacon",
+  "thumb_words": "IT'S THE SAME",
+  "image_line": "Max's face left, an \"uncured\" pack right, one arrow to celery powder on the label",
+  "model_vid": "22qkuMCzN7I",
+  "depends": "Needs a section on celery powder as a nitrite source"
+ },
+ {
+  "title": "Once You Understand Bacon Labels, You Can't Be FOOLED Again",
+  "thumb_words": "Basic BACON",
+  "image_line": "Two huge words over a wall of faded bacon packs, one color, nothing else",
+  "model_vid": "zxVoCw3P1Gc",
+  "depends": "Needs a section on what the label terms mean"
+ },
+ {
+  "title": "If You Understand Bacon, You Understand Processed Meat",
+  "thumb_words": "CURED / \"UNCURED\"",
+  "image_line": "Split screen, two near-identical piles of bacon, one arrow to each",
+  "model_vid": "jyZyT7lQpns"
+ },
+ {
+  "title": "If You Don't Understand How Bacon Is Made, You Don't Understand Bacon",
+  "thumb_words": "Bacon 101",
+  "image_line": "Five steps left to right from pork belly to pack, with the additive added at each step",
+  "model_vid": "9nh8TQRcYD0",
+  "depends": "Needs a section on how store bacon is made"
+ },
+ {
+  "title": "I Read Every Study On Bacon. Is It Killing You?",
+  "thumb_words": "BLAME BACON?",
+  "image_line": "Max holding one pack of bacon at chest height, arrow pointing to it",
+  "model_vid": "qp4KSCyGicM",
+  "depends": "Only say every study if you did, otherwise [number] studies"
+ },
+ {
+  "title": "Everyone Was WRONG About Bacon (New Study)",
+  "thumb_words": "they're wrong.",
+  "image_line": "Max close up on black, holding one strip of bacon next to his face",
+  "model_vid": "NAgNGoQsG5Y",
+  "depends": "Needs the new study named in the video"
+ },
+ {
+  "title": "Is This Breakfast Food Deadlier Than Sugar?",
+  "thumb_words": "DEADLY BACON?",
+  "image_line": "Bacon pile on the left, a mound of sugar on the right, big yellow words on top",
+  "model_vid": "UgQJFPkPRBA",
+  "depends": "Needs a direct bacon versus sugar comparison"
+ }
+]

@@ -32,6 +32,7 @@ Look the subject up in `data/topic_names.md`. If it is there, use every name on 
 ```
 
 Each tool has its own dialect:
+- `format` (only when Max asks for a title format from other niches): `{name, seeds, algrow, tubeai, youtube, words}`. It runs early, only files cross-niche candidates, and shares the cross-niche call cap. Example: `runs/bacon-spec.json`.
 - `algrow`: specific phrases. Pair a bare word with a health or food word ("bacon" alone returns Roblox).
 - `tubeai`: one or two words only. Longer phrases return nothing and the guard refuses them.
 - `vidiq`: the 3 strongest descriptions of what the video is about. It matches meaning, not only titles. 5 credits a call.

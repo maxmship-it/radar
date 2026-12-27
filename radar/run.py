@@ -81,10 +81,10 @@ def out_of_time(st):
 # ---------- phase builders ----------
 def preflight_calls(st):
     return [call("vidIQ", "vidiq_balance"),
-            call("TubeAI", "workspace_account"),
+            call("TubeAI", "account_get"),
             call("Algrow", "get_folder", folder="Radar pool"),
             call("Algrow", "search_viral_videos", search="carnivore diet", content_type="longform", uploaded_within_days=30, min_outlier_score=2, min_video_views=50000, per_page=5),
-            call("TubeAI", "explore_videos", search="carnivore", minDate=_date(30), minDuration=181, minOutlier=2, minViews=50000, limit=5,
+            call("TubeAI", "db_search_videos", search="carnivore", minDate=_date(30), minDuration=181, minOutlier=2, minViews=50000, limit=5,
                  fields=["video_id", "title", "view_count", "outlier_multiplier", "published_at", "channel_id", "channel_name", "channel_subscribers", "duration_seconds", "channel_niche"])]
 
 
@@ -218,7 +218,7 @@ def keyword_calls(st, algrow=None, tubeai=None, vidiq=None, recent=False):
                             min_outlier_score=2, min_video_views=C.MIN_SEARCH_VIEWS, per_page=25, sort_by="similarity", page=1))
     if up.get("TubeAI") == "up":
         for q in (tubeai if tubeai is not None else sp.get("tubeai") or []):
-            out.append(call("TubeAI", "explore_videos", search=q, minDate=_date(d), minDuration=181, minOutlier=2, minViews=C.MIN_SEARCH_VIEWS,
+            out.append(call("TubeAI", "db_search_videos", search=q, minDate=_date(d), minDuration=181, minOutlier=2, minViews=C.MIN_SEARCH_VIEWS,
                             sortBy="view_count", limit=25, fields=TUBE_FIELDS))
     if up.get("vidIQ") == "up":
         for q in (vidiq if vidiq is not None else (sp.get("vidiq") or [])[:C.IDEAS_VIDIQ_TERMS if ideas_mode(st) else 3]):
@@ -236,7 +236,7 @@ def follow_ups(st, con):
         st["paged"].append(r["id"])
         inp = json.loads(r["params"] or "{}")
         server = "Algrow" if r["tool"] == "algrow" else "TubeAI"
-        name = "search_viral_videos" if server == "Algrow" else "explore_videos"
+        name = "search_viral_videos" if server == "Algrow" else "db_search_videos"
         if r["status"] == "error":
             k = r["cache_key"]
             if k not in st["retried"]:
@@ -351,7 +351,7 @@ def verify_and_filter(st, con, cross=False, budget_s=420):
     fresh = {r["id"]: dict(r) for r in con2.execute(f"SELECT * FROM videos WHERE id IN ({qm})", ids)}
     nomult = [i for i in need if fresh[i]["yt_status"] == "ok" and not any(rule.passes(x, fresh[i]["views"]) for x in store.mults(con2, i).values()) and (fresh[i]["views"] or 0) >= C.MIN_SEARCH_VIEWS]
     con2.close()
-    if nomult and not cross:
+    if nomult and (not cross or st["spec"].get("format")):
         yt.add_recent30(nomult)
     for i in need:
         if not (fresh[i]["yt_status"] in ("ok", "gone") and (fresh[i]["yt_checked_at"] or 0) >= st["started_at"]):
@@ -371,8 +371,9 @@ def label_queue(st, con, cross=False):
         v = dict(v)
         if v["yt_status"] != "ok" or (v["yt_checked_at"] or 0) < st["started_at"]:
             continue
-        if con.execute("SELECT 1 FROM labels WHERE video_id=? AND subject=?", (v["id"], subj)).fetchone():
-            continue
+        had = con.execute("SELECT labeler, reason FROM labels WHERE video_id=? AND subject=?", (v["id"], subj)).fetchone()
+        if had and not (had["labeler"] == "code" and (had["reason"] or "").startswith("junk filter")):
+            continue  # the junk filter's own label is judged again, because YouTube's data (language, title) can be corrected
         if not v["upload_date"] or v["upload_date"] < since:
             continue
         b = qualifies(con, v, cross)
@@ -444,6 +445,41 @@ def channel_followup(st, con):
     return found
 
 
+def format_calls(st):
+    """Max asked for one title format from other niches (spec "format"). Runs early so the time budget cannot squeeze it out.
+    These calls come out of the same 15 call cross-niche cap."""
+    f, out = st["spec"].get("format") or {}, []
+    if st["tools"].get("Algrow") == "up":
+        for v in f.get("seeds") or []:
+            out.append(call("Algrow", "search_viral_videos", same_format_as=v, content_type="longform", uploaded_within_days=C.CROSS_DAYS,
+                            min_outlier_score=10, min_video_views=200000, per_page=50))
+        for q in f.get("algrow") or []:
+            out.append(call("Algrow", "search_viral_videos", search=q, content_type="longform", uploaded_within_days=C.CROSS_DAYS,
+                            min_outlier_score=10, min_video_views=200000, per_page=50, sort_by="similarity"))
+    if st["tools"].get("TubeAI") == "up":
+        for q in f.get("tubeai") or []:
+            out.append(call("TubeAI", "db_search_videos", search=q, minDate=_date(C.CROSS_DAYS), minDuration=181, minOutlier=10, minViews=200000,
+                            sortBy="view_count", limit=25, fields=TUBE_FIELDS))
+    out = out[:C.CROSS_MAX_CALLS - 5]
+    st["format_calls"] = len(out)
+    return out
+
+
+def format_youtube(st, con):
+    """The same format on YouTube's own search. Free."""
+    for q in (st["spec"].get("format") or {}).get("youtube") or []:
+        for mode in ("views_year", "views_month"):
+            rows, err = yt.search(q, mode, 50)
+            sid = con.execute("INSERT INTO searches(run,tool,kind,query,params,window_days,page,ts,rows,status,error,cache_key) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                              (st["run"], "youtube", "format", q, json.dumps({"mode": mode}), C.CROSS_DAYS, 1, time.time(), len(rows),
+                               "error" if err else "ok", err, f"ytf:{q}:{mode}")).lastrowid
+            for i, r in enumerate(rows):
+                if (r.get("views") or 0) >= 200_000 and any(w in (r.get("title") or "").lower() for w in st["spec"]["format"].get("words") or [""]) and not subjects.junk_reason(r):
+                    store.upsert_tool_row(con, r, st["run"], sid)
+                    con.execute("INSERT INTO hits(search_id,video_id,rank) VALUES(?,?,?)", (sid, r["id"], i + 1))
+            con.commit()
+
+
 def cross_calls(st, con):
     """Cross-niche, hard-capped at 15 calls, no paid calls. Format first, then the standing pool, then thumbnail lookalikes."""
     tops = [v for v in on_topic(st, con) if qualifies(con, v)][:3]
@@ -456,8 +492,8 @@ def cross_calls(st, con):
             out.append(call("Algrow", "search_by_thumbnail", video_url=f"https://www.youtube.com/watch?v={v['id']}", min_views=200000, uploaded_within_days=C.CROSS_DAYS, limit=20))
     if st["tools"].get("TubeAI") == "up":
         for w in (st["spec"].get("format_words") or [])[:2]:
-            out.append(call("TubeAI", "mini_titles", search=w, show=["formats"], sort="best_performing", limit=15))
-    return out[:C.CROSS_MAX_CALLS]
+            out.append(call("TubeAI", "db_research_titles", search=w, show=["formats"], sort="best_performing", limit=15))
+    return out[:C.CROSS_MAX_CALLS - st.get("format_calls", 0)]
 
 
 def vph_calls(st, con):
@@ -483,7 +519,7 @@ def _emit(st, calls, con=None):
         seen.add(k)
         server, name = c["tool"].split("__")[1:]
         tool, kind, query = ingest.classify(server, name, c["input"])
-        if not retry and not st.get("no_cache") and kind not in ("vph",) and name not in ("vidiq_balance", "workspace_account", "mini_titles"):
+        if not retry and not st.get("no_cache") and kind not in ("vph",) and name not in ("vidiq_balance", "account_get", "db_research_titles"):
             r = own.execute("SELECT id, run, tool, kind, query, window_days FROM searches WHERE cache_key=? AND status='ok' AND ts>? AND run IS NOT ? ORDER BY ts DESC LIMIT 1",
                             (_key(c), time.time() - C.CACHE_DAYS * 86400, st["run"])).fetchone()
             if r:
@@ -573,6 +609,9 @@ def _advance(st, con):
             continue
         if ph == "pool":
             _goto(st, "keyword")
+            _emit(st, format_calls(st), con)
+            if st["tools"].get("YouTube") == "up":
+                format_youtube(st, con)
             if st["tools"].get("Algrow") == "up":
                 _emit(st, pool_calls(st), con)
             else:
@@ -651,7 +690,10 @@ def _advance(st, con):
         if ph == "cross":
             _goto(st, "crosspick")
             if out_of_time(st):
-                st["notes"].append(f"Cross-niche was not searched: the {budget_s(st) // 60} minute budget was already used up.")
+                if st.get("format_calls"):
+                    st["notes"].append(f"Cross-niche: the title format searches ran, but the general cross-niche step was skipped because the {budget_s(st) // 60} minute budget was used up.")
+                else:
+                    st["notes"].append(f"Cross-niche was not searched: the {budget_s(st) // 60} minute budget was already used up.")
             elif st["spec"].get("cross", True):
                 _emit(st, cross_calls(st, con), con)
             continue

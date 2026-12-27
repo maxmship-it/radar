@@ -57,7 +57,13 @@ def detect_language(info):
         return ("en" if lang.startswith("en") else lang.split("-")[0]), f"audio language {info.get('language')}"
     auto = list((info.get("automatic_captions") or {}).keys())
     orig = [k[:-5] for k in auto if k.endswith("-orig")]
-    if orig:
+    if len(orig) > 1:
+        # A video with dubbed audio lists every dub here in alphabetical order, so the first one says nothing (Arabic
+        # came first for English channels). Only the track YouTube itself marks as the original counts.
+        main = [f.get("language") for f in info.get("formats") or [] if f.get("language") and (f.get("language_preference") or 0) >= 10]
+        if main:
+            return ("en" if main[0].lower().startswith("en") else main[0].lower().split("-")[0]), f"original audio track {main[0]}"
+    elif orig:
         return ("en" if orig[0].lower().startswith("en") else orig[0].split("-")[0]), f"speech recognised as {orig[0]}"
     desc = (info.get("description") or "")[:800]
     text = f"{info.get('title') or ''} {desc}"

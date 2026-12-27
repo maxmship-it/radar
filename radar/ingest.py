@@ -158,8 +158,19 @@ def vidiq_answer_rows(text):
     return rows
 
 
+def _expand(o):
+    """Algrow (Dec 2026) sends lists as {"columns": [...], "rows": [[...]]}. Turn those back into a list of dicts."""
+    if isinstance(o, dict):
+        c, r = o.get("columns"), o.get("rows")
+        if isinstance(c, list) and isinstance(r, list) and all(isinstance(x, list) for x in r):
+            return [_expand(dict(zip(c, x))) for x in r]
+        return {k: _expand(v) for k, v in o.items()}
+    return [_expand(x) for x in o] if isinstance(o, list) else o
+
+
 def find_rows(obj):
     """The biggest list of dicts in the result whose items carry a YouTube video id."""
+    obj = _expand(obj)
     best = []
 
     def walk(o):
@@ -192,6 +203,8 @@ def classify(server, name, inp):
             q = str(inp.get("search") or inp.get("keyword") or "")
             if q.startswith("@") or q.startswith("UC") or "youtube.com" in q or "youtu.be" in q:
                 return "algrow", "channel", q
+            if q and (inp.get("min_outlier_score") or 0) >= 10:
+                return "algrow", "format", q                # the cross-niche bar: a title-format search, never a subject search
             return "algrow", "keyword" if q else "browse", q
         if name == "folder_outliers":
             return "algrow-pool", "pool", f"{inp.get('folder')} min{inp.get('min_score')} {inp.get('sort', 'outlier')}"
@@ -205,8 +218,10 @@ def classify(server, name, inp):
             return "algrow-chan", "channel", str(inp.get("channel_id"))
         return "algrow-other", name, json.dumps(inp, sort_keys=True)[:200]
     if server == "TubeAI":
-        if name == "explore_videos":
+        if name == "db_search_videos":
             if inp.get("search"):
+                if (inp.get("minOutlier") or 0) >= 10:      # the cross-niche bar: a title-format search, never a subject search
+                    return "tubeai", "format", str(inp["search"])
                 return "tubeai", "keyword", str(inp["search"])
             if inp.get("similarToHandle"):
                 return "tubeai", "similar", str(inp["similarToHandle"])
@@ -214,7 +229,7 @@ def classify(server, name, inp):
                 ids = inp.get("channelIds") or inp.get("channelHandles")
                 return "tubeai", "poolshort", hashlib.sha1(",".join(sorted(ids)).encode()).hexdigest()[:10] + f" x{len(ids)}"
             return "tubeai", "browse", ",".join(inp.get("niches") or [])
-        if name == "explore_similar_thumbnails":
+        if name == "db_get_similar_thumbnails":
             return "tubeai-thumb", "thumb", str(inp.get("video"))
         return "tubeai-other", name, json.dumps(inp, sort_keys=True)[:200]
     if server == "vidIQ":
@@ -257,9 +272,20 @@ def cache_key(server, name, inp):
     return hashlib.sha1((server + "." + name + json.dumps(d, sort_keys=True, default=str)).encode()).hexdigest()[:16]
 
 
+def _text(resp):
+    """All the text in a result, uncut."""
+    if isinstance(resp, str):
+        return resp
+    if isinstance(resp, dict):
+        return "\n".join(_text(resp[k]) for k in ("result", "content", "text", "answer") if k in resp)
+    return "\n".join(_text(x) for x in resp) if isinstance(resp, list) else ""
+
+
 def normalize(server, name, inp, resp):
     tool, kind, query = classify(server, name, inp)
     obj, bad = to_obj(resp)
+    if server == "vidIQ" and obj is None and "videoId `" in _text(resp):
+        obj = {"answer": _text(resp)}      # Dec 2026: vidIQ sends its formatted text bare, with no JSON around it
     meta = {"tool": tool, "kind": kind, "query": query, "error": None, "more": False, "cursor": None, "notices": [], "page": int((inp or {}).get("page") or 1)}
     text = (json.dumps(obj)[:4000] if obj is not None else (bad or "")).lower()
     if obj is None:

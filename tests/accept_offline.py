@@ -111,14 +111,21 @@ check("8a the first starts, the next two queue", "run" in a and b.get("queued") 
 nxt = runmod.finish(a["run"])
 check("8b finishing one starts the next in line", nxt and "seed-oils" in nxt.get("run", ""), str(nxt)[:80])
 
+# ---- language and tool layouts (no network)
+_dubs = {"ar-orig": [], "en-orig": [], "es-orig": []}
+_lang = yt.detect_language({"title": "We Tested Christmas Ham", "automatic_captions": _dubs, "formats": [{"language": "ar", "language_preference": -1}, {"language": "en-US", "language_preference": 10}]})
+check("language: an English video with dubs is not called Arabic", _lang[0] == "en", str(_lang))
+_lang = yt.detect_language({"title": "Marcas", "automatic_captions": {"pt-orig": []}})
+check("language: one foreign speech track is still foreign", _lang[0] == "pt", str(_lang))
+
 # ---- guard checks (no network)
 import subprocess
 def guard(tool, inp):
     p = subprocess.run([sys.executable, str(pathlib.Path(hook.__file__)), "pre"], input=json.dumps({"tool_name": tool, "tool_input": inp}), capture_output=True, text=True, env=os.environ)
     return "deny" in p.stdout, p.stdout[:160]
 check("guard: Algrow thumbnail search by text is refused", guard("mcp__Algrow__search_by_thumbnail", {"q": "red arrow"})[0])
-check("guard: TubeAI phrase over two words is refused", guard("mcp__TubeAI__explore_videos", {"search": "is bacon bad for you", "limit": 25})[0])
-check("guard: TubeAI page of 50 is refused", guard("mcp__TubeAI__explore_videos", {"search": "bacon", "limit": 50})[0])
+check("guard: TubeAI phrase over two words is refused", guard("mcp__TubeAI__db_search_videos", {"search": "is bacon bad for you", "limit": 25})[0])
+check("guard: TubeAI page of 50 is refused", guard("mcp__TubeAI__db_search_videos", {"search": "bacon", "limit": 50})[0])
 check("guard: image generation is refused", guard("mcp__vidIQ__vidiq_generate_thumbnail", {})[0])
 check("guard: deleting an Algrow folder is refused", guard("mcp__Algrow__delete_folder", {"folder": "Radar pool"})[0])
 check("guard: saving into a folder that is not Radar's is refused", guard("mcp__Algrow__save_channels", {"folder": "Channel Update", "channel_ids": ["UCx"]})[0])

@@ -1,0 +1,128 @@
+[
+ {
+  "kind": "topic_names",
+  "text": "Save the names for 'bacon': bacon, nitrites, nitrates, processed meat, deli meat, cured meat",
+  "line": "bacon: bacon, nitrites, nitrates, processed meat, deli meat, cured meat",
+  "n": 1
+ },
+ {
+  "kind": "watchlist",
+  "text": "Add In Plain Bite (@InPlainBite) to the watch list: 4 on-topic outliers this run",
+  "handle": "@InPlainBite",
+  "channel_id": "UCaTCh3hIUHcrkBrMQarBKmQ",
+  "bucket": "EXPOS\u00c9",
+  "n": 2
+ },
+ {
+  "kind": "watchlist",
+  "text": "Add TheWolfePit (@TheWolfePit) to the watch list: 3 on-topic outliers this run",
+  "handle": "@TheWolfePit",
+  "channel_id": "UCnJm8wC-ABOvOn2piAt2WYg",
+  "bucket": "EXPOS\u00c9",
+  "n": 3
+ },
+ {
+  "kind": "watchlist",
+  "text": "Add Coldsmoking Digital Cookery School (@Coldsmoking) to the watch list: 2 on-topic outliers this run",
+  "handle": "@Coldsmoking",
+  "channel_id": "UCFBRfOQ4pvhnu-zfc9HDJmA",
+  "bucket": "EXPOS\u00c9",
+  "n": 4
+ },
+ {
+  "kind": "watchlist",
+  "text": "Add Dishclosure (@dishclosure) to the watch list: 2 on-topic outliers this run",
+  "handle": "@dishclosure",
+  "channel_id": "UC0L33gOk0Ek7lq2B3uum8FQ",
+  "bucket": "EXPOS\u00c9",
+  "n": 5
+ },
+ {
+  "kind": "watchlist",
+  "text": "Add Consumed Daily (@ConsumedDaily) to the watch list: 2 on-topic outliers this run",
+  "handle": "@ConsumedDaily",
+  "channel_id": "UC-wGmJolDz0enm66ix1sC6Q",
+  "bucket": "EXPOS\u00c9",
+  "n": 6
+ },
+ {
+  "kind": "watchlist",
+  "text": "Add Canadian Counter (@CanadianCounter) to the watch list: 2 on-topic outliers this run",
+  "handle": "@CanadianCounter",
+  "channel_id": "UCkuoOyuZyRqA49o5irJai9A",
+  "bucket": "EXPOS\u00c9",
+  "n": 7
+ },
+ {
+  "kind": "pool",
+  "text": "Add 44 channels with on-topic outliers to the Algrow 'Radar pool' folder: Food Crazy, KenDBerryMD, Simple Things - Surprising Histories, Coldsmoking Digital Cookery School, James J. Conner, FOOD & WINE, Nick Norwitz MD PhD, In Plain Bite, Singapore Food Secrets, The Old Deacon's Pit, Adam Witt, Detetive do Prato...",
+  "channel_ids": [
+   "UCx26TSqD40y2KWld0MuRF5A",
+   "UCIma2WOQs1Mz2AuOt6wRSUw",
+   "UCHbQhoiP-819_MmVTohgcQQ",
+   "UCFBRfOQ4pvhnu-zfc9HDJmA",
+   "UCRctstWYZT2mhfCbCGZO1eA",
+   "UCKH_4hkRSyUSHDIFMzlGCRA",
+   "UCLTZUJSEulehPtF_ytFiU_A",
+   "UCaTCh3hIUHcrkBrMQarBKmQ",
+   "UC8Wf4dHvm-Uk7KzvNV1A1QQ",
+   "UCbJvF9Js-uCBD8tfWlDKiHQ",
+   "UCrTYsIJ3VADideZ7-euOMmw",
+   "UCSxC_FHx-VVxUX5FyuALTbQ",
+   "UCZgnDg-w6VqHLJB8Qwpwabg",
+   "UCF3-eTyhhQhvGvAJu8Y8IIQ",
+   "UCZmmU7Ii5gU7hjFgP7rpNMg",
+   "UCyg8nM5bvNZPr85tZKq2x0A",
+   "UC7NZ1MW4HGKXVrDH9G5GVTA",
+   "UCFpu3-gzPKDR6sAIzAJ165A",
+   "UC_Lnb8ZHqqgLbp-7hltuT9w",
+   "UCQDWk61SrLwOEigaX6STjZw",
+   "UCsohIR3d5IF3sf6AFUK04sw",
+   "UCcjhYlL1WRBjKaJsMH_h7Lg",
+   "UCU_HLu89rp6coFxRwPWN2jw",
+   "UC2RV_AK9MrFvLo3olDURv_w",
+   "UCJbpfxoUf1aiCIs1u-Oquqw",
+   "UCY7NG-lAYSqtGK6qjiwnDcQ",
+   "UCikkKwj9bFS6TjX7zO1peAA",
+   "UCZVPV_3fbZwCsvf_ire9Vog",
+   "UCjzWXdYfk479d9XaW922NKg",
+   "UC0L33gOk0Ek7lq2B3uum8FQ",
+   "UCbKoWtdIsrjpg4e1us-OPJQ",
+   "UC-wGmJolDz0enm66ix1sC6Q",
+   "UCp6fIUrfecvdtXuhCdiKY_w",
+   "UCkuoOyuZyRqA49o5irJai9A",
+   "UCnJm8wC-ABOvOn2piAt2WYg",
+   "UCCldByuIY4V0LtHn8a8M9Pw",
+   "UCRmO0xsFVFbhOBkmhRE4A3w",
+   "UCWGnt84P5fgnob8bi2vDwjQ",
+   "UCGvIBxqin_rx3sY9qacQEhQ",
+   "UCu9DQMaHhNVbb2YfeMGaXLg",
+   "UC3vzrYZcGqpgchc5sYM5Ybw",
+   "UCJZn7mc0RT4DK_uJJgfmz7w",
+   "UCdnBWzYQfkql-o460NTL1Tw",
+   "UC57-Ff8Rn7rGaswMyUOgl_g"
+  ],
+  "n": 8
+ },
+ {
+  "kind": "drop",
+  "text": "Drop the youtube search 'bacon': 3 runs, 360 rows, nothing on-topic",
+  "tool": "youtube",
+  "query": "bacon",
+  "n": 9
+ },
+ {
+  "kind": "drop",
+  "text": "Drop the algrow search 'carnivore diet': 4 runs, 14 rows, nothing on-topic",
+  "tool": "algrow",
+  "query": "carnivore diet",
+  "n": 10
+ },
+ {
+  "kind": "drop",
+  "text": "Drop the tubeai search 'carnivore': 4 runs, 8 rows, nothing on-topic",
+  "tool": "tubeai",
+  "query": "carnivore",
+  "n": 11
+ }
+]
