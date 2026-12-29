@@ -40,3 +40,9 @@ What broke, and what fixed it. Radar reads this at the start of every run. Where
 - Algrow's "videos like this one" search (`video_url`) is capped at 40 calls a day, then $0.20 each, and every page counts. The first bacon test paged those searches and used 34 in one run. The guard stopped Algrow on the "34 of 40" notice before anything was charged. FIX: one page per seed (50 rows), at most 6 seeds a run, Radar stops at 36 a day (`radar/limits.py`, enforced in the hook). vidIQ seed searches carry more of the snowball.
 - A "heads up" limit notice must not switch a whole tool off. Only a charge, billing or quota-exceeded message does.
 - Lifting the 30 minute budget is Max's call. Radar never runs `extend` on its own.
+
+## Dec 29, 2026: the tools changed their formats
+- YouTube lists one "-orig" caption language per dub, alphabetically. Radar took the first, so dubbed English videos were called Arabic and dropped, and dubbed Spanish and Hindi videos passed as English. FIX: `yt.original_audio` only trusts the track YouTube marks original. The default client gets three tries, then the creator's own words decide, and unsure dubs get a second look.
+- vidIQ now sends plain text and Algrow sends columns and rows. Both were filed as 0 rows with no loud failure. FIX: `ingest.raw_text` and `ingest.expand_columns`.
+- TubeAI renamed every tool (`explore_videos` is now `db_search_videos`), so the guard refused them. FIX: new names in `radar/config.py`, `run.py` and `hook.py`.
+- `tests/accept_offline.py` test 9 covers all of these.

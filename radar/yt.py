@@ -26,7 +26,8 @@ def guard():
                        "This is not a cloud session, so YouTube-direct is switched off here.")
 
 
-CLIENTS = [None, "tv", "web_safari", "mweb", "web_embedded"]   # tried in order; all signed out
+CLIENTS = [None, "tv", None, "web_embedded", None, "mweb"]   # tried in order; all signed out
+ORIGINAL_TEXT = ("web_embedded", "mweb", "web_safari")       # these give the creator's own title; the others may translate it
 
 
 def _ydl(flat=False, playlistend=None, client=None):
@@ -48,20 +49,57 @@ def _ydl(flat=False, playlistend=None, client=None):
 
 EN_WORDS = set("the and you your this that with for what why how are is to of in on i my we our it from can will have has not if".split())
 
+CLEAR_EN = set("the this your you how what why and with that it's".split())     # words other languages do not use in titles
+
+
+def original_audio(info):
+    """The audio track YouTube itself marks as the original. Dubbed videos carry many tracks, and
+    info["language"] can name a dub, so it only counts when there is one track or one is marked original."""
+    langs, orig = set(), None
+    for f in info.get("formats") or []:
+        if f.get("acodec") in (None, "none") or not f.get("language"):
+            continue
+        langs.add(f["language"])
+        if "original" in (f.get("format_note") or "").lower() or (f.get("language_preference") or -1) >= 10:
+            orig = f["language"]
+    if orig:
+        return orig
+    if len(langs) == 1:
+        return langs.pop()
+    return info.get("language") if not langs and len(_orig_captions(info)) < 2 else None
+
+
+def _orig_captions(info):
+    """Languages YouTube heard. A dubbed video lists one per dub, alphabetically, so more than one proves nothing."""
+    return [k[:-5] for k in (info.get("automatic_captions") or {}) if k.endswith("-orig")]
+
+
+def _short(lang):
+    return "en" if lang.lower().startswith("en") else lang.lower().split("-")[0]
+
+
+def strong_language(info):
+    """(language, note) from evidence that cannot be a dub, or None."""
+    lang = original_audio(info)
+    if lang:
+        return _short(lang), f"audio language {lang}"
+    orig = _orig_captions(info)
+    if len(orig) == 1:
+        return _short(orig[0]), f"speech recognised as {orig[0]}"
+    return None
+
 
 def detect_language(info):
     """From YouTube's own data, never from the title a search tool returned (YouTube auto-translates titles).
-    Best evidence first: the audio track, then the speech-recognition language, then the creator's own description."""
-    lang = (info.get("language") or "").lower()
-    if lang:
-        return ("en" if lang.startswith("en") else lang.split("-")[0]), f"audio language {info.get('language')}"
-    auto = list((info.get("automatic_captions") or {}).keys())
-    orig = [k[:-5] for k in auto if k.endswith("-orig")]
-    if orig:
-        return ("en" if orig[0].lower().startswith("en") else orig[0].split("-")[0]), f"speech recognised as {orig[0]}"
-    desc = (info.get("description") or "")[:800]
-    text = f"{info.get('title') or ''} {desc}"
-    letters = [c for c in text if c.isalpha()]
+    Best evidence first: the original audio track, the speech-recognition language, then the creator's own words."""
+    strong = strong_language(info)
+    if strong:
+        return strong
+    orig = _orig_captions(info)
+    if orig and not any(o.lower().startswith("en") for o in orig):
+        return "xx", "dubbed video with no English track"
+    title, desc = info.get("title") or "", (info.get("description") or "")[:800]
+    letters = [c for c in f"{title} {desc}" if c.isalpha()]
     if letters:
         non_latin = sum(1 for c in letters if ord(c) > 0x24F) / len(letters)
         if non_latin > 0.2:
@@ -69,17 +107,29 @@ def detect_language(info):
     dw = re.findall(r"[a-zA-Z\u00c0-\u00ff']+", desc.lower())
     if len(dw) >= 20:
         share = sum(1 for w in dw if w in EN_WORDS) / len(dw)
+        plain = set(re.findall(r"[a-z']+", title.lower().replace("\u2019", "'")))
+        if share < 0.10 and info.get("_original_text") and plain & CLEAR_EN:
+            return "en", "description is mostly links or keywords; the creator's own title is in English"
         if share < 0.10:
             return "xx", f"the creator's description is not English ({share:.0%} common English words)"
+        if len(orig) > 1 and not info.get("_original_text"):
+            return "unknown", "dubbed video, and YouTube only gave a possibly translated description"
+        if len(orig) > 1:
+            tw = re.findall(r"[a-z\u00c0-\u00ff']+", title.lower())
+            if not any(w in EN_WORDS for w in tw):
+                return "unknown", "dubbed video, and the creator's own title does not read as English"
+            return "en", "dubbed video, original track not given by YouTube; the creator's own title and description are in English"
         return "en", "audio language not given by YouTube; the creator's description is in English"
     return "unknown", "YouTube gave no audio language and the description is too short to tell"
 
 
 def _one(vid):
-    """One video, signed out. If YouTube limits one client for this server, the next client is tried."""
+    """One video, signed out. If YouTube limits one client for this server, the next client is tried.
+    The default client is the only one that marks the original audio track, and it sometimes comes back empty,
+    so it gets a second and third try before the language is judged from the creator's own words."""
     url = f"https://www.youtube.com/watch?v={vid}"
-    last, best, lang_seen = None, None, None
-    for attempt, client in enumerate(CLIENTS):
+    last, best, strong, weak = None, None, None, None
+    for client in CLIENTS:
         try:
             with _ydl(client=client) as y:
                 info = y.extract_info(url, download=False)
@@ -88,21 +138,22 @@ def _one(vid):
                     return {"id": vid, "status": "gone", "error": "YouTube has no video with this id"}
                 last = "empty result"
                 continue
-            lang, note = detect_language(info)
-            if info.get("language") and not lang_seen:
-                lang_seen = (lang, note)
+            info["_original_text"] = client in ORIGINAL_TEXT
+            strong = strong or strong_language(info)
+            guess = detect_language(info)
+            if weak is None or info["_original_text"] or weak[0] == "unknown":
+                weak = guess if guess[0] != "unknown" or weak is None else weak
             res = {"id": vid, "status": "ok", "title": info.get("title"), "views": info.get("view_count"),
                    "duration_s": info.get("duration"), "upload_date": store.norm_date(info.get("upload_date")),
                    "channel": info.get("channel") or info.get("uploader"), "channel_id": info.get("channel_id"),
                    "handle": info.get("uploader_id"), "subs": info.get("channel_follower_count"),
-                   "language": lang, "lang_note": note,
                    "live": 1 if info.get("live_status") in ("was_live", "is_live", "post_live", "is_upcoming") else 0}
-            if lang_seen:
-                res["language"], res["lang_note"] = lang_seen
-            if res["duration_s"] and res["views"] is not None and res["upload_date"]:
-                return res
             if best is None or sum(v is not None for v in res.values()) > sum(v is not None for v in best.values()):
                 best = res
+            elif info["_original_text"] and res["title"]:
+                best["title"] = res["title"]        # the creator's own title, never YouTube's translation
+            if strong and best["duration_s"] and best["views"] is not None and best["upload_date"]:
+                break
         except NotCloud:
             raise
         except Exception as e:
@@ -111,6 +162,9 @@ def _one(vid):
             if any(p in low for p in ("private video", "video unavailable", "has been removed", "terminated", "not available", "does not exist", "members-only")):
                 return {"id": vid, "status": "gone", "error": last[:200]}
             time.sleep(1)
+    if best and best["duration_s"] and best["views"] is not None and best["upload_date"]:
+        best["language"], best["lang_note"] = strong or weak
+        return best
     return {"id": vid, "status": "error", "error": (last or "YouTube returned partial data on every signed-out route")[:200]}
 
 
@@ -139,17 +193,17 @@ def verify_many(ids, threads=6, max_age_h=0, deadline=None):
                 break
     for v in todo:
         out.setdefault(v, "error")
-    # second look, one at a time, at anything YouTube answered only partly under load
+    # second look, a few at a time, at anything YouTube answered only partly under load, and at dubbed videos
+    # whose original track it held back
     con = store.db()
-    again = [r["id"] for r in con.execute(f"SELECT id FROM videos WHERE id IN ({','.join('?' * len(todo))}) AND yt_status='error'", todo)] if todo else []
+    again = [r["id"] for r in con.execute(f"SELECT id FROM videos WHERE id IN ({','.join('?' * len(todo))}) AND (yt_status='error' OR (yt_status='ok' AND (lang_note LIKE 'dubbed video%' OR lang_note LIKE 'the creator''s description is not%')))", todo)] if todo else []
     con.close()
-    for v in again[:40]:
-        if deadline and time.time() > deadline:
-            break
-        res = _one(v)
-        if res["status"] != "error":
-            _write(res)
-            out[v] = res["status"]
+    if again and not (deadline and time.time() > deadline):
+        with cf.ThreadPoolExecutor(3) as ex:
+            for res in ex.map(lambda v: None if deadline and time.time() > deadline else _one(v), again[:40]):
+                if res and res["status"] != "error":
+                    _write(res)
+                    out[res["id"]] = res["status"]
     return out
 
 

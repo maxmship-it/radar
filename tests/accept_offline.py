@@ -111,14 +111,35 @@ check("8a the first starts, the next two queue", "run" in a and b.get("queued") 
 nxt = runmod.finish(a["run"])
 check("8b finishing one starts the next in line", nxt and "seed-oils" in nxt.get("run", ""), str(nxt)[:80])
 
+def guard0(tool, inp):
+    import subprocess
+    p = subprocess.run([sys.executable, str(pathlib.Path(hook.__file__)), "pre"], input=json.dumps({"tool_name": tool, "tool_input": inp}), capture_output=True, text=True, env=os.environ)
+    return "deny" in p.stdout
+
+
+# ---- Test 9: the result formats the tools switched to in Dec 2026
+rows, m9 = ingest.normalize("vidIQ", "vidiq_outliers", {"keyword": "belly fat", "limit": 50}, [{"type": "text", "text":
+    'Found 1 breakout long-form videos for "belly fat".\n\n### 1. It Works [Dr Sean]\n- **Channel:** Gorilla Bum · 52.1K subscribers · SA · channelId `UCB14XL5CBcuo7sKqbvmO01g`\n'
+    '- **Performance:** 4M views · 158x breakout · 5.2K views/hour · 1.1% engagement\n- **Details:** published 2026-12-08 (2 weeks ago) · 3:00\n- **Video:** videoId `Z4jCQ_RVruY` · thumbnail x'}])
+check("9a vidIQ plain text results are read", len(rows) == 1 and not m9["error"] and rows[0]["views"] == 4000000 and rows[0]["mult"] == 158 and rows[0]["duration_s"] == 180, str(rows)[:120])
+rows, m9 = ingest.normalize("Algrow", "search_viral_videos", {"search": "belly fat"}, [{"type": "text", "text": json.dumps({"success": True, "has_more": False,
+    "videos": {"columns": ["channel_id", "duration", "outlier_score", "title", "video_id", "view_count"], "rows": [["UCB14XL5CBcuo7sKqbvmO01g", 661, 4.5, "T", "JKFgL09jpic", 203350]]},
+    "channel_info": {"UCB14XL5CBcuo7sKqbvmO01g": {"channel_name": "Dr. X", "subscriber_count": 5}}})}])
+check("9b Algrow column results are read, with channel names", len(rows) == 1 and rows[0]["mult"] == 4.5 and rows[0]["channel"] == "Dr. X" and rows[0]["subs"] == 5, str(rows)[:120])
+caps = {"automatic_captions": {"ar-orig": [], "en-orig": [], "es-orig": []}, "description": "In this video you will see how to lose the fat that is on your belly and why it is hard for you to do"}
+check("9c a dubbed English video is not called Arabic", yt.detect_language({**caps, "title": "How to Lose the Fat", "_original_text": True})[0] == "en")
+fm = [{"acodec": "x", "language": "en", "format_note": "English, low"}, {"acodec": "x", "language": "es-US", "format_note": "Spanish (US) original (default), low"}]
+check("9d a Spanish video with an English dub is not called English", yt.detect_language({**caps, "title": "How to Lose the Fat", "language": "en", "formats": fm})[0] == "es")
+check("9e TubeAI's new search tool is allowed", not guard0("mcp__TubeAI__db_search_videos", {"search": "bacon", "limit": 25}))
+
 # ---- guard checks (no network)
 import subprocess
 def guard(tool, inp):
     p = subprocess.run([sys.executable, str(pathlib.Path(hook.__file__)), "pre"], input=json.dumps({"tool_name": tool, "tool_input": inp}), capture_output=True, text=True, env=os.environ)
     return "deny" in p.stdout, p.stdout[:160]
 check("guard: Algrow thumbnail search by text is refused", guard("mcp__Algrow__search_by_thumbnail", {"q": "red arrow"})[0])
-check("guard: TubeAI phrase over two words is refused", guard("mcp__TubeAI__explore_videos", {"search": "is bacon bad for you", "limit": 25})[0])
-check("guard: TubeAI page of 50 is refused", guard("mcp__TubeAI__explore_videos", {"search": "bacon", "limit": 50})[0])
+check("guard: TubeAI phrase over two words is refused", guard("mcp__TubeAI__db_search_videos", {"search": "is bacon bad for you", "limit": 25})[0])
+check("guard: TubeAI page of 50 is refused", guard("mcp__TubeAI__db_search_videos", {"search": "bacon", "limit": 50})[0])
 check("guard: image generation is refused", guard("mcp__vidIQ__vidiq_generate_thumbnail", {})[0])
 check("guard: deleting an Algrow folder is refused", guard("mcp__Algrow__delete_folder", {"folder": "Radar pool"})[0])
 check("guard: saving into a folder that is not Radar's is refused", guard("mcp__Algrow__save_channels", {"folder": "Channel Update", "channel_ids": ["UCx"]})[0])

@@ -158,6 +158,50 @@ def vidiq_answer_rows(text):
     return rows
 
 
+def raw_text(resp, depth=0):
+    """The full text of a connector result, unwrapped from its content blocks and never cut short."""
+    if depth > 4:
+        return ""
+    if isinstance(resp, dict):
+        for k in ("result", "content", "answer"):
+            if resp.get(k):
+                return raw_text(resp[k], depth + 1)
+        return ""
+    if _blocks(resp):
+        return "\n".join(b.get("text", "") for b in resp if b.get("type") == "text")
+    if not isinstance(resp, str):
+        return ""
+    if resp.lstrip()[:1] in ("{", "["):
+        try:
+            return raw_text(json.loads(resp), depth + 1)
+        except Exception:
+            pass
+    return resp
+
+
+def expand_columns(o):
+    """Algrow sends lists as {"columns": [...], "rows": [[...]]}, with channel names in a separate map.
+    Turn them back into a list of dicts so the rest of the code sees ordinary rows."""
+    if isinstance(o, list):
+        return [expand_columns(x) for x in o]
+    if not isinstance(o, dict):
+        return o
+    cols, rows = o.get("columns"), o.get("rows")
+    if isinstance(cols, list) and isinstance(rows, list) and all(isinstance(r, list) for r in rows):
+        return [expand_columns(dict(zip(cols, r))) for r in rows]
+    out = {k: expand_columns(v) for k, v in o.items()}
+    info = out.get("channel_info")
+    if isinstance(info, dict):
+        for v in out.values():
+            for r in v if isinstance(v, list) else []:
+                c = info.get(r.get("channel_id")) if isinstance(r, dict) else None
+                if isinstance(c, dict):
+                    for k in ("channel_name", "subscriber_count", "channel_handle"):
+                        if r.get(k) is None and c.get(k) is not None:
+                            r[k] = c[k]
+    return out
+
+
 def find_rows(obj):
     """The biggest list of dicts in the result whose items carry a YouTube video id."""
     best = []
@@ -205,7 +249,7 @@ def classify(server, name, inp):
             return "algrow-chan", "channel", str(inp.get("channel_id"))
         return "algrow-other", name, json.dumps(inp, sort_keys=True)[:200]
     if server == "TubeAI":
-        if name == "explore_videos":
+        if name in ("explore_videos", "db_search_videos"):
             if inp.get("search"):
                 return "tubeai", "keyword", str(inp["search"])
             if inp.get("similarToHandle"):
@@ -214,7 +258,7 @@ def classify(server, name, inp):
                 ids = inp.get("channelIds") or inp.get("channelHandles")
                 return "tubeai", "poolshort", hashlib.sha1(",".join(sorted(ids)).encode()).hexdigest()[:10] + f" x{len(ids)}"
             return "tubeai", "browse", ",".join(inp.get("niches") or [])
-        if name == "explore_similar_thumbnails":
+        if name in ("explore_similar_thumbnails", "db_get_similar_thumbnails"):
             return "tubeai-thumb", "thumb", str(inp.get("video"))
         return "tubeai-other", name, json.dumps(inp, sort_keys=True)[:200]
     if server == "vidIQ":
@@ -260,6 +304,9 @@ def cache_key(server, name, inp):
 def normalize(server, name, inp, resp):
     tool, kind, query = classify(server, name, inp)
     obj, bad = to_obj(resp)
+    if server == "vidIQ" and "videoId `" in raw_text(resp):
+        obj, bad = {"answer": raw_text(resp)}, None      # vidIQ answers in plain formatted text
+    obj = expand_columns(obj)
     meta = {"tool": tool, "kind": kind, "query": query, "error": None, "more": False, "cursor": None, "notices": [], "page": int((inp or {}).get("page") or 1)}
     text = (json.dumps(obj)[:4000] if obj is not None else (bad or "")).lower()
     if obj is None:
