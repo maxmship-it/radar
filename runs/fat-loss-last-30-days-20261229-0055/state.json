@@ -1,0 +1,53 @@
+{
+ "run": "fat-loss-last-30-days-20261229-0055",
+ "subject": "fat loss last 30 days",
+ "spec": {
+  "subject": "fat loss last 30 days",
+  "window_days": 30,
+  "names": [
+   "fat loss",
+   "belly fat",
+   "visceral fat",
+   "cortisol belly",
+   "lose fat",
+   "burn fat",
+   "weight loss"
+  ],
+  "algrow": [
+   "belly fat",
+   "visceral fat",
+   "cortisol belly fat",
+   "fat loss"
+  ],
+  "tubeai": [
+   "belly fat",
+   "visceral fat"
+  ],
+  "vidiq": [
+   "how to lose belly fat"
+  ],
+  "youtube": [
+   "belly fat",
+   "visceral fat"
+  ],
+  "format_words": [],
+  "drafts": [],
+  "bucket": "FAT LOSS"
+ },
+ "started_at": 1798505731.9191132,
+ "phase": "done",
+ "queue": [],
+ "emitted": [],
+ "paged": [],
+ "retried": [],
+ "round": 0,
+ "tools": {},
+ "notes": [],
+ "extra_ids": [],
+ "window_days": 30,
+ "stop_reason": null,
+ "round_counts": [],
+ "used_terms": [],
+ "label_checked": false,
+ "finished": true
+}
